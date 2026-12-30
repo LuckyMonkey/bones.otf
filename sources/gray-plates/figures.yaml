@@ -3,6 +3,10 @@
 # scripts/trace_gray_figures.py.
 #   file: the figure    crop: [x0, y0, x1, y1] source px (two-view figures: the first view)
 #   mirror: Gray drew the other side's bone      hull: an open plate whose outline does not close
+#   region: the bone's outline on the plate, drawn by hand in source px, where neighbours, joints or labels crowd it
+#   highlight + pick: the region is the pick-th yellow bone (left to right) of a Commons highlight of the same plate
+#   erase: boxes of lettering to blank      marks: also blank dark ink this close to Gray's red attachment marks
+#   outline: ink the region's edge where only a red attachment line drew it      drop: drop loose ink smaller than this
 #   thin: erode the ink (small figures: a 1-2 px line at 4x reads as a heavy outline)
 objects:
   # skull and face
@@ -20,7 +24,7 @@ objects:
   palatine: {file: Gray169.png}
   vomer: {file: Gray174.png}
   mandible: {file: Gray176.png}
-  hyoid: {file: Gray186.png, hull: true, keep: 0.05}
+  hyoid: {file: Gray186.png, region: [[36, 30], [45, 22], [56, 19], [66, 24], [69, 38], [60, 46], [52, 60], [46, 90], [43, 125], [48, 150], [54, 158], [53, 135], [54, 120], [60, 115], [67, 122], [71, 140], [76, 155], [84, 167], [100, 169], [125, 168], [140, 164], [160, 162], [180, 168], [195, 172], [215, 168], [230, 166], [255, 170], [285, 168], [300, 162], [310, 152], [318, 135], [325, 118], [331, 115], [337, 125], [337, 145], [340, 150], [346, 130], [350, 105], [347, 70], [340, 45], [332, 35], [331, 25], [338, 16], [350, 20], [362, 35], [366, 65], [370, 100], [372, 130], [379, 150], [377, 160], [360, 182], [352, 198], [342, 212], [330, 225], [315, 242], [300, 252], [280, 256], [262, 268], [245, 282], [220, 284], [190, 285], [155, 283], [138, 272], [120, 268], [100, 258], [88, 244], [72, 235], [50, 228], [38, 215], [25, 190], [13, 165], [12, 145], [20, 110], [30, 80], [35, 55]], marks: 2, outline: true, threshold: 165}
   # the column
   c1_atlas: {file: Gray86.png}
   c2_axis: {file: Gray87.png}
@@ -29,7 +33,7 @@ objects:
   c5: {file: Gray84.png}
   c6: {file: Gray84.png}
   c7: {file: Gray89.png}
-  t1: {file: Gray91.png, crop: [0, 0, 300, 196]}
+  t1: {file: Gray91.png, region: [[97, 40], [105, 30], [116, 25], [130, 30], [140, 24], [146, 25], [147, 12], [155, 8], [163, 10], [172, 3], [184, 4], [187, 13], [180, 18], [183, 38], [191, 46], [197, 35], [208, 26], [222, 23], [233, 27], [234, 38], [245, 45], [270, 47], [290, 43], [296, 47], [290, 65], [292, 85], [298, 107], [280, 107], [255, 108], [238, 119], [225, 115], [200, 117], [188, 110], [177, 103], [180, 88], [172, 92], [168, 108], [155, 125], [142, 137], [120, 137], [95, 145], [72, 152], [55, 160], [45, 178], [35, 182], [15, 181], [3, 172], [0, 158], [5, 146], [15, 138], [38, 131], [55, 118], [80, 100], [95, 82], [110, 74], [102, 65], [97, 52]], erase: [[252, 66, 276, 85]], threshold: 170}
   t2: {file: Gray82.png}
   t3: {file: Gray82.png}
   t4: {file: Gray82.png}
@@ -37,10 +41,10 @@ objects:
   t6: {file: Gray82.png}
   t7: {file: Gray82.png}
   t8: {file: Gray82.png}
-  t9: {file: Gray91.png, crop: [0, 182, 300, 300]}
-  t10: {file: Gray91.png, crop: [0, 290, 300, 392]}
-  t11: {file: Gray91.png, crop: [0, 382, 300, 478]}
-  t12: {file: Gray91.png, crop: [0, 470, 300, 600]}
+  t9: {file: Gray91.png, region: [[66, 222], [72, 214], [84, 212], [86, 202], [95, 197], [105, 200], [125, 203], [136, 212], [137, 190], [143, 165], [151, 158], [156, 165], [155, 178], [163, 168], [170, 161], [176, 167], [175, 190], [182, 203], [195, 212], [215, 208], [235, 213], [250, 219], [272, 222], [290, 222], [290, 230], [285, 250], [284, 275], [289, 297], [275, 299], [240, 299], [205, 301], [196, 296], [180, 290], [172, 278], [166, 262], [157, 278], [145, 294], [120, 292], [108, 290], [95, 290], [85, 294], [76, 305], [75, 318], [60, 325], [45, 334], [35, 336], [25, 328], [21, 310], [24, 298], [35, 294], [48, 294], [60, 277], [75, 255], [66, 235]], erase: [[219, 238, 248, 261]], threshold: 170}
+  t10: {file: Gray91.png, region: [[75, 305], [82, 294], [95, 290], [110, 291], [120, 295], [135, 297], [148, 294], [156, 285], [163, 265], [170, 275], [174, 290], [190, 299], [200, 302], [230, 302], [260, 307], [285, 308], [291, 314], [287, 325], [286, 350], [290, 380], [280, 383], [250, 383], [215, 384], [190, 380], [170, 374], [160, 360], [155, 335], [150, 345], [149, 360], [140, 370], [134, 385], [125, 378], [115, 365], [108, 362], [95, 375], [80, 382], [55, 385], [45, 390], [35, 397], [22, 393], [16, 380], [20, 368], [35, 365], [45, 352], [62, 335], [78, 325], [76, 315]], erase: [[210, 327, 246, 349]], threshold: 170}
+  t11: {file: Gray91.png, region: [[90, 380], [97, 371], [108, 368], [118, 377], [128, 388], [137, 372], [148, 360], [156, 365], [165, 375], [180, 380], [200, 388], [230, 389], [260, 391], [285, 386], [291, 392], [287, 410], [287, 440], [294, 458], [280, 464], [250, 468], [230, 470], [205, 467], [180, 463], [166, 458], [158, 445], [157, 432], [148, 440], [153, 452], [145, 468], [130, 481], [122, 475], [116, 458], [100, 466], [80, 469], [60, 471], [48, 481], [35, 475], [31, 455], [35, 442], [50, 440], [65, 430], [80, 418], [92, 412], [91, 395]], erase: [[225, 418, 256, 440]], threshold: 170}
+  t12: {file: Gray91.png, region: [[92, 470], [98, 458], [108, 455], [115, 462], [124, 478], [135, 482], [145, 470], [155, 458], [165, 463], [190, 468], [215, 474], [250, 474], [280, 470], [302, 465], [302, 500], [305, 556], [280, 560], [255, 565], [225, 564], [212, 560], [200, 562], [192, 558], [192, 540], [180, 528], [165, 524], [150, 530], [141, 540], [142, 565], [135, 590], [122, 598], [108, 588], [100, 578], [85, 575], [65, 566], [45, 567], [35, 560], [32, 540], [38, 527], [50, 524], [72, 520], [85, 502], [95, 497], [91, 485]], erase: [[232, 508, 267, 527]], threshold: 170}
   l1: {file: Gray94.png}
   l2: {file: Gray94.png}
   l3: {file: Gray94.png}
@@ -48,9 +52,9 @@ objects:
   l5: {file: Gray93.png}
   vertebra: {file: Gray90.png}
   sacrum: {file: Gray95.png}
-  coccyx: {file: Gray100.png, crop: [20, 0, 200, 248]}
+  coccyx: {file: Gray100.png, region: [[9, 75], [20, 74], [33, 71], [36, 62], [38, 48], [48, 35], [58, 28], [62, 28], [60, 42], [54, 57], [62, 67], [85, 69], [108, 66], [118, 60], [118, 48], [113, 36], [109, 26], [113, 25], [127, 25], [135, 36], [135, 48], [142, 64], [146, 71], [155, 75], [165, 75], [168, 85], [165, 95], [158, 98], [142, 97], [128, 107], [118, 118], [118, 128], [126, 138], [128, 147], [120, 156], [118, 172], [121, 183], [116, 191], [115, 203], [110, 215], [118, 226], [114, 233], [108, 237], [113, 245], [110, 250], [92, 249], [77, 250], [73, 244], [76, 238], [69, 230], [69, 222], [78, 215], [70, 208], [71, 192], [63, 182], [64, 174], [61, 165], [59, 154], [50, 148], [50, 138], [58, 129], [56, 115], [45, 104], [28, 98], [14, 95], [9, 82]], erase: [[56, 70, 118, 81], [84, 94, 102, 108], [70, 114, 106, 124], [84, 139, 104, 153], [86, 180, 101, 193], [86, 222, 107, 234]], marks: 4, outline: true}
   # thorax
-  sternum: {file: Gray116.png, hull: true, keep: 0.05}
+  sternum: {file: Gray116.png, region: [[78, 42], [95, 40], [112, 38], [118, 25], [130, 17], [145, 22], [160, 24], [175, 22], [190, 17], [198, 25], [205, 38], [225, 42], [245, 42], [240, 58], [240, 75], [225, 90], [212, 102], [206, 125], [203, 148], [200, 155], [193, 163], [200, 175], [204, 188], [200, 205], [208, 222], [200, 235], [206, 250], [212, 258], [210, 275], [218, 297], [204, 305], [210, 325], [219, 335], [214, 355], [220, 373], [207, 385], [212, 400], [216, 408], [211, 425], [203, 440], [209, 460], [200, 475], [192, 490], [190, 510], [180, 525], [184, 545], [180, 560], [168, 568], [152, 565], [140, 555], [135, 540], [140, 525], [130, 508], [133, 487], [120, 475], [111, 460], [115, 435], [108, 425], [104, 408], [118, 395], [120, 385], [106, 372], [115, 355], [108, 333], [120, 328], [122, 308], [112, 300], [122, 280], [113, 255], [126, 245], [125, 228], [118, 220], [128, 205], [125, 185], [135, 165], [127, 150], [122, 125], [108, 105], [92, 92], [82, 82], [84, 62]], drop: 13, erase: [[95, 53, 222, 70], [136, 190, 201, 202], [134, 295, 150, 420], [170, 260, 204, 280], [172, 340, 204, 358], [168, 405, 200, 425], [118, 503, 165, 512]], marks: 2, outline: true, threshold: 165}
   rib: {file: Gray123.png}
   left_rib_1: {file: First rib Gray.png}
   right_rib_1: {file: First rib Gray.png, mirror: true}
@@ -78,10 +82,10 @@ objects:
   right_rib_12: {file: Gray128.png, hull: true, keep: 0.02, mirror: true}
   # upper limb
   clavicle: {file: Gray200.png}
-  scapula: {file: Gray203.png}
-  humerus: {file: Gray207.png}
-  ulna: {file: Gray213.png, crop: [100, 0, 318, 1245]}
-  radius: {file: Gray213.png, crop: [318, 0, 600, 1245]}
+  scapula: {file: Gray203.png, region: [[35, 80], [45, 66], [58, 62], [75, 66], [100, 78], [117, 79], [122, 90], [130, 105], [148, 122], [163, 133], [168, 145], [180, 160], [200, 172], [200, 150], [215, 145], [228, 138], [230, 126], [215, 124], [185, 124], [170, 115], [165, 100], [175, 87], [205, 83], [235, 87], [258, 95], [285, 107], [305, 125], [322, 145], [328, 165], [327, 180], [318, 205], [317, 219], [332, 200], [370, 204], [410, 200], [440, 188], [465, 170], [480, 152], [492, 145], [505, 148], [520, 160], [535, 185], [550, 215], [558, 245], [560, 290], [565, 320], [577, 362], [572, 385], [560, 420], [552, 455], [549, 500], [546, 550], [537, 600], [525, 650], [505, 700], [480, 740], [450, 775], [420, 800], [395, 820], [380, 827], [360, 823], [330, 805], [300, 775], [275, 745], [262, 710], [254, 670], [252, 645], [260, 632], [252, 615], [243, 590], [240, 550], [239, 510], [232, 475], [218, 458], [218, 440], [205, 415], [185, 390], [168, 365], [152, 332], [132, 318], [131, 308], [145, 285], [165, 262], [172, 250], [160, 238], [140, 236], [118, 246], [95, 247], [87, 235], [80, 212], [70, 195], [50, 188], [38, 175], [33, 160], [37, 140], [33, 125], [34, 105]], marks: 1, outline: true, drop: 14, threshold: 185}
+  humerus: {file: Gray207.png, region: [[217, 110], [222, 90], [235, 70], [260, 55], [290, 48], [320, 50], [345, 62], [362, 76], [378, 80], [395, 85], [405, 100], [412, 125], [413, 155], [407, 180], [395, 205], [385, 235], [377, 270], [372, 320], [370, 370], [369, 420], [370, 460], [374, 490], [380, 520], [382, 550], [378, 580], [370, 615], [364, 650], [360, 690], [357, 740], [360, 800], [368, 860], [379, 920], [390, 960], [403, 1000], [412, 1050], [417, 1085], [419, 1110], [412, 1130], [405, 1155], [396, 1175], [380, 1188], [355, 1190], [340, 1185], [326, 1190], [315, 1198], [304, 1185], [285, 1182], [262, 1186], [250, 1195], [235, 1215], [225, 1219], [220, 1200], [217, 1170], [205, 1160], [185, 1150], [168, 1130], [163, 1112], [172, 1100], [195, 1085], [215, 1068], [238, 1045], [250, 1015], [262, 960], [268, 880], [270, 800], [271, 700], [273, 650], [280, 590], [284, 530], [283, 470], [280, 400], [277, 330], [275, 270], [273, 235], [262, 205], [240, 190], [221, 182], [218, 150]], drop: 14, marks: 2, outline: true, threshold: 165}
+  ulna: {file: Gray213.png, region: [[200, 62], [215, 66], [240, 65], [258, 68], [268, 85], [277, 115], [277, 150], [268, 170], [275, 185], [292, 195], [300, 215], [301, 240], [293, 250], [303, 285], [304, 330], [305, 400], [312, 450], [316, 500], [317, 580], [321, 620], [317, 700], [308, 760], [295, 810], [284, 860], [275, 920], [273, 980], [275, 1040], [285, 1080], [296, 1100], [293, 1130], [280, 1148], [255, 1148], [240, 1142], [238, 1155], [230, 1168], [215, 1166], [205, 1150], [202, 1135], [203, 1115], [210, 1095], [208, 1060], [203, 1015], [194, 980], [198, 945], [203, 920], [208, 850], [214, 780], [222, 680], [228, 580], [225, 500], [219, 420], [212, 360], [200, 310], [185, 275], [170, 245], [148, 225], [146, 205], [152, 180], [170, 170], [172, 155], [160, 125], [157, 105], [165, 80], [180, 68]], drop: 13, marks: 2, outline: true, threshold: 165}
+  radius: {file: Gray213.png, region: [[352, 198], [370, 196], [400, 197], [430, 200], [452, 205], [455, 225], [450, 240], [437, 255], [428, 270], [426, 290], [430, 340], [438, 400], [447, 460], [455, 540], [465, 600], [469, 680], [466, 760], [460, 850], [457, 940], [460, 1010], [468, 1060], [480, 1100], [490, 1130], [489, 1150], [491, 1175], [489, 1200], [482, 1220], [470, 1222], [455, 1210], [445, 1200], [420, 1193], [390, 1182], [350, 1170], [320, 1165], [312, 1145], [311, 1125], [318, 1108], [330, 1080], [338, 1030], [347, 990], [358, 950], [368, 920], [378, 880], [387, 820], [387, 740], [380, 680], [371, 640], [366, 600], [370, 540], [375, 480], [373, 420], [363, 375], [352, 360], [347, 330], [348, 305], [360, 285], [366, 265], [355, 245], [351, 225]], drop: 13, marks: 2, outline: true, threshold: 165}
   # lower limb
   pelvis: {file: Gray241.png, prescale: 0.5}
   femur: {file: Gray245.png}
@@ -112,40 +116,40 @@ objects:
   right_metacarpal_1: {file: Gray229.png, crop: [0, 0, 132, 335], mirror: true}
   left_metacarpal_2: {file: Gray230.png, crop: [0, 0, 175, 453]}
   right_metacarpal_2: {file: Gray230.png, crop: [0, 0, 175, 453], mirror: true}
-  left_metacarpal_3: {file: Gray231.png, crop: [0, 0, 150, 452]}
-  right_metacarpal_3: {file: Gray231.png, crop: [0, 0, 150, 452], mirror: true}
-  left_metacarpal_4: {file: Gray232.png, crop: [0, 0, 160, 421]}
-  right_metacarpal_4: {file: Gray232.png, crop: [0, 0, 160, 421], mirror: true}
+  left_metacarpal_3: {file: Gray231.png, region: [[62, 50], [66, 32], [78, 17], [95, 8], [110, 8], [125, 15], [137, 30], [144, 48], [143, 68], [138, 80], [125, 95], [118, 115], [110, 145], [104, 180], [100, 220], [98, 260], [99, 290], [108, 305], [120, 318], [130, 335], [138, 360], [135, 372], [120, 377], [105, 375], [95, 371], [82, 373], [70, 382], [60, 393], [48, 388], [44, 370], [45, 345], [50, 325], [54, 300], [57, 250], [58, 200], [58, 150], [57, 90], [58, 62]], marks: 2, outline: true, threshold: 165}
+  right_metacarpal_3: {file: Gray231.png, region: [[62, 50], [66, 32], [78, 17], [95, 8], [110, 8], [125, 15], [137, 30], [144, 48], [143, 68], [138, 80], [125, 95], [118, 115], [110, 145], [104, 180], [100, 220], [98, 260], [99, 290], [108, 305], [120, 318], [130, 335], [138, 360], [135, 372], [120, 377], [105, 375], [95, 371], [82, 373], [70, 382], [60, 393], [48, 388], [44, 370], [45, 345], [50, 325], [54, 300], [57, 250], [58, 200], [58, 150], [57, 90], [58, 62]], marks: 2, outline: true, threshold: 165, mirror: true}
+  left_metacarpal_4: {file: Gray232.png, region: [[38, 48], [42, 30], [55, 18], [75, 10], [92, 13], [106, 25], [115, 42], [117, 60], [112, 78], [100, 88], [90, 110], [80, 145], [73, 190], [72, 230], [76, 265], [84, 287], [95, 300], [98, 315], [95, 330], [98, 342], [90, 350], [78, 351], [65, 345], [55, 343], [45, 350], [35, 353], [25, 345], [21, 330], [23, 310], [27, 290], [33, 270], [36, 220], [34, 160], [34, 100], [36, 62]], marks: 2, outline: true, threshold: 165}
+  right_metacarpal_4: {file: Gray232.png, region: [[38, 48], [42, 30], [55, 18], [75, 10], [92, 13], [106, 25], [115, 42], [117, 60], [112, 78], [100, 88], [90, 110], [80, 145], [73, 190], [72, 230], [76, 265], [84, 287], [95, 300], [98, 315], [95, 330], [98, 342], [90, 350], [78, 351], [65, 345], [55, 343], [45, 350], [35, 353], [25, 345], [21, 330], [23, 310], [27, 290], [33, 270], [36, 220], [34, 160], [34, 100], [36, 62]], marks: 2, outline: true, threshold: 165, mirror: true}
   left_metacarpal_5: {file: Gray233.png, crop: [0, 0, 127, 375]}
   right_metacarpal_5: {file: Gray233.png, crop: [0, 0, 127, 375], mirror: true}
-  right_thumb_proximal_phalanx: {file: Gray220.png, crop: [72, 298, 178, 442], thin: 3}
-  left_thumb_proximal_phalanx: {file: Gray220.png, crop: [72, 298, 178, 442], thin: 3, mirror: true}
-  right_index_proximal_phalanx: {file: Gray220.png, crop: [176, 448, 252, 645], thin: 3}
-  left_index_proximal_phalanx: {file: Gray220.png, crop: [176, 448, 252, 645], thin: 3, mirror: true}
-  right_middle_proximal_phalanx: {file: Gray220.png, crop: [306, 463, 388, 657], thin: 3}
-  left_middle_proximal_phalanx: {file: Gray220.png, crop: [306, 463, 388, 657], thin: 3, mirror: true}
-  right_ring_proximal_phalanx: {file: Gray220.png, crop: [420, 437, 508, 630], thin: 3}
-  left_ring_proximal_phalanx: {file: Gray220.png, crop: [420, 437, 508, 630], thin: 3, mirror: true}
-  right_little_proximal_phalanx: {file: Gray220.png, crop: [526, 393, 634, 548], thin: 3}
-  left_little_proximal_phalanx: {file: Gray220.png, crop: [526, 393, 634, 548], thin: 3, mirror: true}
-  right_index_middle_phalanx: {file: Gray220.png, crop: [176, 645, 248, 757], thin: 3}
-  left_index_middle_phalanx: {file: Gray220.png, crop: [176, 645, 248, 757], thin: 3, mirror: true}
-  right_middle_middle_phalanx: {file: Gray220.png, crop: [308, 657, 384, 792], thin: 3}
-  left_middle_middle_phalanx: {file: Gray220.png, crop: [308, 657, 384, 792], thin: 3, mirror: true}
-  right_ring_middle_phalanx: {file: Gray220.png, crop: [440, 627, 518, 752], thin: 3}
-  left_ring_middle_phalanx: {file: Gray220.png, crop: [440, 627, 518, 752], thin: 3, mirror: true}
-  right_little_middle_phalanx: {file: Gray220.png, crop: [570, 538, 636, 652], thin: 3}
-  left_little_middle_phalanx: {file: Gray220.png, crop: [570, 538, 636, 652], thin: 3, mirror: true}
-  right_thumb_distal_phalanx: {file: Gray220.png, crop: [62, 425, 126, 540], thin: 3}
-  left_thumb_distal_phalanx: {file: Gray220.png, crop: [62, 425, 126, 540], thin: 3, mirror: true}
-  right_index_distal_phalanx: {file: Gray220.png, crop: [182, 752, 232, 840], thin: 3}
-  left_index_distal_phalanx: {file: Gray220.png, crop: [182, 752, 232, 840], thin: 3, mirror: true}
-  right_middle_distal_phalanx: {file: Gray220.png, crop: [310, 792, 370, 900], thin: 3}
-  left_middle_distal_phalanx: {file: Gray220.png, crop: [310, 792, 370, 900], thin: 3, mirror: true}
-  right_ring_distal_phalanx: {file: Gray220.png, crop: [448, 762, 508, 862], thin: 3}
-  left_ring_distal_phalanx: {file: Gray220.png, crop: [448, 762, 508, 862], thin: 3, mirror: true}
-  right_little_distal_phalanx: {file: Gray220.png, crop: [590, 643, 642, 730], thin: 3}
-  left_little_distal_phalanx: {file: Gray220.png, crop: [590, 643, 642, 730], thin: 3, mirror: true}
+  right_thumb_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165}
+  left_thumb_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_index_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 1, marks: 3, outline: true, threshold: 165}
+  left_index_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 1, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_middle_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 2, erase: [[334, 474, 368, 486], [336, 554, 368, 571], [334, 637, 367, 652]], marks: 3, outline: true, threshold: 165}
+  left_middle_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 2, erase: [[334, 474, 368, 486], [336, 554, 368, 571], [334, 637, 367, 652]], marks: 3, outline: true, threshold: 165, mirror: true}
+  right_ring_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165}
+  left_ring_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_little_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 4, marks: 3, outline: true, threshold: 165}
+  left_little_proximal_phalanx: {file: Gray220.png, highlight: "Gray220 - Proximal phalanges of the hand.png", pick: 4, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_index_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165}
+  left_index_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_middle_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 1, erase: [[331, 672, 358, 684], [328, 723, 360, 743], [326, 776, 356, 792]], marks: 3, outline: true, threshold: 165}
+  left_middle_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 1, erase: [[331, 672, 358, 684], [328, 723, 360, 743], [326, 776, 356, 792]], marks: 3, outline: true, threshold: 165, mirror: true}
+  right_ring_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 2, marks: 3, outline: true, threshold: 165}
+  left_ring_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 2, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_little_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165}
+  left_little_middle_phalanx: {file: Gray220.png, highlight: "Gray220 - Intermediate phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_thumb_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165}
+  left_thumb_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 0, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_index_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 1, marks: 3, outline: true, threshold: 165}
+  left_index_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 1, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_middle_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 2, erase: [[326, 808, 348, 820]], marks: 3, outline: true, threshold: 165}
+  left_middle_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 2, erase: [[326, 808, 348, 820]], marks: 3, outline: true, threshold: 165, mirror: true}
+  right_ring_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165}
+  left_ring_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 3, marks: 3, outline: true, threshold: 165, mirror: true}
+  right_little_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 4, marks: 3, outline: true, threshold: 165}
+  left_little_distal_phalanx: {file: Gray220.png, highlight: "Gray220 - Distal phalanges of the hand.png", pick: 4, marks: 3, outline: true, threshold: 165, mirror: true}
   # foot: Gray's tarsal and metatarsal figures are left bones; toe phalanges are cut from the right foot plate (Fig. 268)
   left_talus: {file: Gray270.png}
   right_talus: {file: Gray270.png, mirror: true}
@@ -165,40 +169,40 @@ objects:
   right_metatarsal_1: {file: Gray284.png, crop: [0, 0, 160, 450], mirror: true}
   left_metatarsal_2: {file: Gray285.png, crop: [0, 0, 144, 450]}
   right_metatarsal_2: {file: Gray285.png, crop: [0, 0, 144, 450], mirror: true}
-  left_metatarsal_3: {file: Gray286.png, crop: [0, 0, 145, 400]}
-  right_metatarsal_3: {file: Gray286.png, crop: [0, 0, 145, 400], mirror: true}
+  left_metatarsal_3: {file: Gray286.png, region: [[66, 45], [70, 28], [86, 14], [100, 11], [118, 16], [134, 30], [142, 48], [140, 64], [124, 72], [118, 90], [114, 130], [113, 180], [118, 230], [128, 266], [142, 280], [152, 300], [158, 322], [157, 332], [140, 334], [110, 340], [82, 340], [72, 325], [66, 300], [70, 280], [80, 258], [80, 200], [82, 150], [80, 90], [72, 70]], marks: 2, outline: true, threshold: 165}
+  right_metatarsal_3: {file: Gray286.png, region: [[66, 45], [70, 28], [86, 14], [100, 11], [118, 16], [134, 30], [142, 48], [140, 64], [124, 72], [118, 90], [114, 130], [113, 180], [118, 230], [128, 266], [142, 280], [152, 300], [158, 322], [157, 332], [140, 334], [110, 340], [82, 340], [72, 325], [66, 300], [70, 280], [80, 258], [80, 200], [82, 150], [80, 90], [72, 70]], marks: 2, outline: true, threshold: 165, mirror: true}
   left_metatarsal_4: {file: Gray287.png, crop: [0, 0, 150, 400]}
   right_metatarsal_4: {file: Gray287.png, crop: [0, 0, 150, 400], mirror: true}
   left_metatarsal_5: {file: Gray288.png, crop: [0, 0, 133, 375]}
   right_metatarsal_5: {file: Gray288.png, crop: [0, 0, 133, 375], mirror: true}
-  right_great_toe_proximal_phalanx: {file: Gray268.png, crop: [345, 900, 450, 1050], thin: 5}
-  left_great_toe_proximal_phalanx: {file: Gray268.png, crop: [345, 900, 450, 1050], thin: 5, mirror: true}
-  right_great_toe_distal_phalanx: {file: Gray268.png, crop: [345, 1048, 450, 1170], thin: 5}
-  left_great_toe_distal_phalanx: {file: Gray268.png, crop: [345, 1048, 450, 1170], thin: 5, mirror: true}
-  right_second_toe_proximal_phalanx: {file: Gray268.png, crop: [240, 930, 312, 1065], thin: 5}
-  left_second_toe_proximal_phalanx: {file: Gray268.png, crop: [240, 930, 312, 1065], thin: 5, mirror: true}
-  right_second_toe_middle_phalanx: {file: Gray268.png, crop: [240, 1065, 312, 1131], thin: 5}
-  left_second_toe_middle_phalanx: {file: Gray268.png, crop: [240, 1065, 312, 1131], thin: 5, mirror: true}
-  right_second_toe_distal_phalanx: {file: Gray268.png, crop: [240, 1131, 312, 1190], thin: 5}
-  left_second_toe_distal_phalanx: {file: Gray268.png, crop: [240, 1131, 312, 1190], thin: 5, mirror: true}
-  right_third_toe_proximal_phalanx: {file: Gray268.png, crop: [172, 890, 240, 1029], thin: 5}
-  left_third_toe_proximal_phalanx: {file: Gray268.png, crop: [172, 890, 240, 1029], thin: 5, mirror: true}
-  right_third_toe_middle_phalanx: {file: Gray268.png, crop: [172, 1029, 240, 1094], thin: 5}
-  left_third_toe_middle_phalanx: {file: Gray268.png, crop: [172, 1029, 240, 1094], thin: 5, mirror: true}
-  right_third_toe_distal_phalanx: {file: Gray268.png, crop: [172, 1094, 240, 1155], thin: 5}
-  left_third_toe_distal_phalanx: {file: Gray268.png, crop: [172, 1094, 240, 1155], thin: 5, mirror: true}
-  right_fourth_toe_proximal_phalanx: {file: Gray268.png, crop: [108, 885, 172, 980], thin: 5}
-  left_fourth_toe_proximal_phalanx: {file: Gray268.png, crop: [108, 885, 172, 980], thin: 5, mirror: true}
-  right_fourth_toe_middle_phalanx: {file: Gray268.png, crop: [108, 980, 172, 1032], thin: 5}
-  left_fourth_toe_middle_phalanx: {file: Gray268.png, crop: [108, 980, 172, 1032], thin: 5, mirror: true}
-  right_fourth_toe_distal_phalanx: {file: Gray268.png, crop: [108, 1032, 172, 1090], thin: 5}
-  left_fourth_toe_distal_phalanx: {file: Gray268.png, crop: [108, 1032, 172, 1090], thin: 5, mirror: true}
-  right_fifth_toe_proximal_phalanx: {file: Gray268.png, crop: [45, 870, 112, 920], thin: 5}
-  left_fifth_toe_proximal_phalanx: {file: Gray268.png, crop: [45, 870, 112, 920], thin: 5, mirror: true}
-  right_fifth_toe_middle_phalanx: {file: Gray268.png, crop: [45, 920, 112, 960], thin: 5}
-  left_fifth_toe_middle_phalanx: {file: Gray268.png, crop: [45, 920, 112, 960], thin: 5, mirror: true}
-  right_fifth_toe_distal_phalanx: {file: Gray268.png, crop: [45, 960, 112, 1008], thin: 5}
-  left_fifth_toe_distal_phalanx: {file: Gray268.png, crop: [45, 960, 112, 1008], thin: 5, mirror: true}
+  right_great_toe_proximal_phalanx: {file: Gray268.png, region: [[363, 899], [375, 901], [395, 908], [420, 907], [435, 903], [446, 900], [454, 906], [455, 916], [448, 930], [438, 950], [434, 975], [430, 1000], [432, 1020], [440, 1035], [438, 1047], [430, 1052], [421, 1052], [405, 1045], [395, 1042], [382, 1047], [370, 1050], [360, 1048], [356, 1035], [359, 1024], [372, 1018], [376, 1005], [378, 980], [372, 955], [362, 935], [356, 917], [363, 908]], erase: [[369, 909, 441, 921], [382, 919, 418, 932], [390, 960, 431, 984], [380, 1027, 424, 1044]], marks: 2, outline: true, threshold: 165}
+  left_great_toe_proximal_phalanx: {file: Gray268.png, region: [[363, 899], [375, 901], [395, 908], [420, 907], [435, 903], [446, 900], [454, 906], [455, 916], [448, 930], [438, 950], [434, 975], [430, 1000], [432, 1020], [440, 1035], [438, 1047], [430, 1052], [421, 1052], [405, 1045], [395, 1042], [382, 1047], [370, 1050], [360, 1048], [356, 1035], [359, 1024], [372, 1018], [376, 1005], [378, 980], [372, 955], [362, 935], [356, 917], [363, 908]], erase: [[369, 909, 441, 921], [382, 919, 418, 932], [390, 960, 431, 984], [380, 1027, 424, 1044]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_great_toe_distal_phalanx: {file: Gray268.png, region: [[350, 1060], [354, 1052], [365, 1052], [378, 1052], [390, 1047], [400, 1046], [412, 1051], [425, 1057], [435, 1061], [440, 1070], [435, 1080], [425, 1087], [413, 1100], [407, 1115], [409, 1127], [414, 1140], [411, 1155], [400, 1165], [380, 1170], [363, 1163], [352, 1152], [350, 1138], [353, 1125], [361, 1118], [365, 1105], [364, 1090], [356, 1078]], erase: [[372, 1048, 421, 1077], [405, 1055, 433, 1061]], marks: 2, outline: true, threshold: 165}
+  left_great_toe_distal_phalanx: {file: Gray268.png, region: [[350, 1060], [354, 1052], [365, 1052], [378, 1052], [390, 1047], [400, 1046], [412, 1051], [425, 1057], [435, 1061], [440, 1070], [435, 1080], [425, 1087], [413, 1100], [407, 1115], [409, 1127], [414, 1140], [411, 1155], [400, 1165], [380, 1170], [363, 1163], [352, 1152], [350, 1138], [353, 1125], [361, 1118], [365, 1105], [364, 1090], [356, 1078]], erase: [[372, 1048, 421, 1077], [405, 1055, 433, 1061]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_second_toe_proximal_phalanx: {file: Gray268.png, region: [[249, 938], [252, 929], [257, 927], [262, 931], [280, 935], [295, 931], [304, 929], [307, 937], [300, 952], [293, 968], [289, 990], [290, 1015], [295, 1045], [298, 1060], [293, 1069], [285, 1071], [279, 1064], [270, 1069], [263, 1070], [259, 1060], [259, 1052], [264, 1040], [264, 1010], [261, 975], [256, 955]], erase: [[258, 931, 264, 960], [287, 934, 294, 961]], marks: 2, outline: true, threshold: 165}
+  left_second_toe_proximal_phalanx: {file: Gray268.png, region: [[249, 938], [252, 929], [257, 927], [262, 931], [280, 935], [295, 931], [304, 929], [307, 937], [300, 952], [293, 968], [289, 990], [290, 1015], [295, 1045], [298, 1060], [293, 1069], [285, 1071], [279, 1064], [270, 1069], [263, 1070], [259, 1060], [259, 1052], [264, 1040], [264, 1010], [261, 975], [256, 955]], erase: [[258, 931, 264, 960], [287, 934, 294, 961]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_second_toe_middle_phalanx: {file: Gray268.png, region: [[257, 1073], [262, 1071], [278, 1069], [290, 1073], [298, 1071], [299, 1077], [292, 1088], [288, 1103], [289, 1117], [295, 1124], [293, 1131], [285, 1131], [279, 1128], [270, 1131], [262, 1131], [261, 1121], [267, 1117], [266, 1100], [261, 1085]], erase: [[264, 1072, 288, 1078]], marks: 2, outline: true, threshold: 165}
+  left_second_toe_middle_phalanx: {file: Gray268.png, region: [[257, 1073], [262, 1071], [278, 1069], [290, 1073], [298, 1071], [299, 1077], [292, 1088], [288, 1103], [289, 1117], [295, 1124], [293, 1131], [285, 1131], [279, 1128], [270, 1131], [262, 1131], [261, 1121], [267, 1117], [266, 1100], [261, 1085]], erase: [[264, 1072, 288, 1078]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_second_toe_distal_phalanx: {file: Gray268.png, region: [[256, 1139], [268, 1134], [280, 1131], [294, 1134], [300, 1138], [295, 1147], [288, 1157], [287, 1163], [291, 1173], [286, 1184], [277, 1189], [270, 1187], [264, 1176], [261, 1167], [268, 1160], [267, 1150], [258, 1144]], erase: [[266, 1134, 287, 1140]], marks: 2, outline: true, threshold: 165}
+  left_second_toe_distal_phalanx: {file: Gray268.png, region: [[256, 1139], [268, 1134], [280, 1131], [294, 1134], [300, 1138], [295, 1147], [288, 1157], [287, 1163], [291, 1173], [286, 1184], [277, 1189], [270, 1187], [264, 1176], [261, 1167], [268, 1160], [267, 1150], [258, 1144]], erase: [[266, 1134, 287, 1140]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_third_toe_proximal_phalanx: {file: Gray268.png, region: [[180, 888], [184, 884], [190, 889], [200, 894], [214, 894], [224, 891], [230, 897], [229, 902], [221, 918], [217, 945], [216, 975], [219, 995], [223, 1008], [219, 1025], [212, 1028], [203, 1021], [195, 1024], [188, 1026], [185, 1018], [182, 1008], [186, 1000], [191, 990], [192, 960], [191, 930], [187, 915], [181, 905]], erase: [[187, 891, 196, 914]], marks: 2, outline: true, threshold: 165}
+  left_third_toe_proximal_phalanx: {file: Gray268.png, region: [[180, 888], [184, 884], [190, 889], [200, 894], [214, 894], [224, 891], [230, 897], [229, 902], [221, 918], [217, 945], [216, 975], [219, 995], [223, 1008], [219, 1025], [212, 1028], [203, 1021], [195, 1024], [188, 1026], [185, 1018], [182, 1008], [186, 1000], [191, 990], [192, 960], [191, 930], [187, 915], [181, 905]], erase: [[187, 891, 196, 914]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_third_toe_middle_phalanx: {file: Gray268.png, region: [[181, 1029], [190, 1026], [203, 1025], [216, 1029], [224, 1034], [221, 1040], [214, 1043], [213, 1060], [214, 1078], [219, 1090], [213, 1096], [204, 1090], [193, 1095], [184, 1092], [184, 1084], [190, 1076], [192, 1060], [188, 1042], [182, 1037]], erase: [[190, 1029, 212, 1036]], marks: 2, outline: true, threshold: 165}
+  left_third_toe_middle_phalanx: {file: Gray268.png, region: [[181, 1029], [190, 1026], [203, 1025], [216, 1029], [224, 1034], [221, 1040], [214, 1043], [213, 1060], [214, 1078], [219, 1090], [213, 1096], [204, 1090], [193, 1095], [184, 1092], [184, 1084], [190, 1076], [192, 1060], [188, 1042], [182, 1037]], erase: [[190, 1029, 212, 1036]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_third_toe_distal_phalanx: {file: Gray268.png, region: [[183, 1101], [190, 1097], [203, 1092], [222, 1098], [217, 1108], [212, 1117], [212, 1123], [217, 1132], [215, 1150], [203, 1156], [193, 1151], [188, 1135], [192, 1127], [190, 1115], [185, 1108]], erase: [[191, 1097, 212, 1103]], marks: 2, outline: true, threshold: 165}
+  left_third_toe_distal_phalanx: {file: Gray268.png, region: [[183, 1101], [190, 1097], [203, 1092], [222, 1098], [217, 1108], [212, 1117], [212, 1123], [217, 1132], [215, 1150], [203, 1156], [193, 1151], [188, 1135], [192, 1127], [190, 1115], [185, 1108]], erase: [[191, 1097, 212, 1103]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fourth_toe_proximal_phalanx: {file: Gray268.png, region: [[118, 836], [124, 831], [131, 831], [140, 840], [155, 845], [166, 840], [169, 850], [165, 860], [156, 875], [151, 900], [147, 940], [147, 953], [151, 963], [150, 978], [146, 983], [139, 979], [131, 975], [122, 979], [115, 980], [115, 968], [119, 957], [125, 945], [127, 920], [127, 890], [123, 862], [118, 848]], erase: [[126, 834, 135, 861]], marks: 2, outline: true, threshold: 165}
+  left_fourth_toe_proximal_phalanx: {file: Gray268.png, region: [[118, 836], [124, 831], [131, 831], [140, 840], [155, 845], [166, 840], [169, 850], [165, 860], [156, 875], [151, 900], [147, 940], [147, 953], [151, 963], [150, 978], [146, 983], [139, 979], [131, 975], [122, 979], [115, 980], [115, 968], [119, 957], [125, 945], [127, 920], [127, 890], [123, 862], [118, 848]], erase: [[126, 834, 135, 861]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fourth_toe_middle_phalanx: {file: Gray268.png, region: [[112, 986], [118, 982], [130, 982], [142, 983], [151, 988], [149, 995], [143, 1003], [141, 1020], [146, 1028], [142, 1035], [136, 1033], [131, 1029], [123, 1034], [115, 1035], [113, 1027], [119, 1019], [119, 1003], [113, 994]], erase: [[121, 984, 140, 989]], marks: 2, outline: true, threshold: 165}
+  left_fourth_toe_middle_phalanx: {file: Gray268.png, region: [[112, 986], [118, 982], [130, 982], [142, 983], [151, 988], [149, 995], [143, 1003], [141, 1020], [146, 1028], [142, 1035], [136, 1033], [131, 1029], [123, 1034], [115, 1035], [113, 1027], [119, 1019], [119, 1003], [113, 994]], erase: [[121, 984, 140, 989]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fourth_toe_distal_phalanx: {file: Gray268.png, region: [[110, 1045], [118, 1040], [128, 1035], [140, 1037], [151, 1042], [148, 1049], [140, 1058], [139, 1068], [143, 1077], [138, 1087], [132, 1092], [125, 1088], [118, 1076], [122, 1065], [122, 1055], [113, 1051]], erase: [[119, 1038, 139, 1044]], marks: 2, outline: true, threshold: 165}
+  left_fourth_toe_distal_phalanx: {file: Gray268.png, region: [[110, 1045], [118, 1040], [128, 1035], [140, 1037], [151, 1042], [148, 1049], [140, 1058], [139, 1068], [143, 1077], [138, 1087], [132, 1092], [125, 1088], [118, 1076], [122, 1065], [122, 1055], [113, 1051]], erase: [[119, 1038, 139, 1044]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fifth_toe_proximal_phalanx: {file: Gray268.png, region: [[73, 797], [76, 788], [86, 785], [100, 793], [113, 798], [123, 797], [125, 808], [113, 818], [103, 832], [98, 850], [94, 875], [93, 890], [96, 907], [93, 924], [84, 922], [76, 915], [68, 920], [61, 920], [60, 905], [63, 896], [70, 885], [74, 865], [76, 830], [73, 810]], marks: 2, outline: true, threshold: 165}
+  left_fifth_toe_proximal_phalanx: {file: Gray268.png, region: [[73, 797], [76, 788], [86, 785], [100, 793], [113, 798], [123, 797], [125, 808], [113, 818], [103, 832], [98, 850], [94, 875], [93, 890], [96, 907], [93, 924], [84, 922], [76, 915], [68, 920], [61, 920], [60, 905], [63, 896], [70, 885], [74, 865], [76, 830], [73, 810]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fifth_toe_middle_phalanx: {file: Gray268.png, region: [[61, 922], [75, 920], [93, 929], [92, 932], [84, 938], [82, 950], [85, 966], [80, 969], [70, 965], [58, 968], [55, 960], [60, 952], [60, 938], [58, 935], [61, 930]], erase: [[62, 924, 84, 930]], marks: 2, outline: true, threshold: 165}
+  left_fifth_toe_middle_phalanx: {file: Gray268.png, region: [[61, 922], [75, 920], [93, 929], [92, 932], [84, 938], [82, 950], [85, 966], [80, 969], [70, 965], [58, 968], [55, 960], [60, 952], [60, 938], [58, 935], [61, 930]], erase: [[62, 924, 84, 930]], marks: 2, outline: true, threshold: 165, mirror: true}
+  right_fifth_toe_distal_phalanx: {file: Gray268.png, region: [[51, 975], [57, 971], [67, 967], [78, 970], [86, 974], [80, 985], [79, 992], [83, 1000], [78, 1006], [69, 1014], [60, 1009], [55, 1002], [59, 994], [57, 985], [50, 980]], erase: [[56, 971, 77, 976]], marks: 2, outline: true, threshold: 165}
+  left_fifth_toe_distal_phalanx: {file: Gray268.png, region: [[51, 975], [57, 971], [67, 967], [78, 970], [86, 974], [80, 985], [79, 992], [83, 1000], [78, 1006], [69, 1014], [60, 1009], [55, 1002], [59, 994], [57, 985], [50, 980]], erase: [[56, 971, 77, 976]], marks: 2, outline: true, threshold: 165, mirror: true}
   # not glyphs: whole plates for the demo's x-ray skeleton (written to glyphs/assembly/)
   assembly_hand: {file: Gray220.png, keep: 0.05}
   assembly_foot: {file: Gray268.png, keep: 0.05}

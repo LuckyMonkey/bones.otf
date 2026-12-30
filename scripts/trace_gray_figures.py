@@ -17,13 +17,18 @@ This is a source-art step (OpenCV + potracer):  ~/.venvs/trace/bin/python script
 from __future__ import annotations
 
 import html
+import math
 import sys
+import types
 from pathlib import Path
 
 import cv2
 import numpy as np
 import potrace
 import yaml
+
+# potracer takes the square root of numbers a rounding error below zero and stops; clamp them
+potrace.potrace.math = types.SimpleNamespace(**{**vars(math), "sqrt": lambda x: math.sqrt(max(0.0, x))})
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "sources/gray-plates/raw/figures"
@@ -42,19 +47,6 @@ def load(spec: dict) -> np.ndarray:
     if img.shape[2] == 4:                                   # transparent PNG: composite on white
         a = img[:, :, 3:4] / 255.0
         img = (img[:, :, :3] * a + 255 * (1 - a)).astype(np.uint8)
-    if "highlight" in spec:
-        # Commons has versions of the hand plate with one family of bones in yellow; the pick-th yellow island
-        # (left to right) is this bone: crop to it, and keep only the ink over it
-        hi = cv2.imread(str(FIG / spec["highlight"]))
-        b, g, r = [c.astype(int) for c in cv2.split(hi)]
-        yellow = ((r > 190) & (g > 170) & (b < 120)).astype(np.uint8) * 255
-        n, labels, stats, cent = cv2.connectedComponentsWithStats(yellow)
-        islands = sorted([i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] > 60], key=lambda i: cent[i][0])
-        i = islands[spec["pick"]]
-        x, y, w, h = stats[i, :4]
-        m = 8
-        x0, y0, x1, y1 = max(0, x - m), max(0, y - m), min(img.shape[1], x + w + m), min(img.shape[0], y + h + m)
-        return img[y0:y1, x0:x1]        # the island only says where; the bone itself is found like any other
     if "crop" in spec:
         x0, y0, x1, y1 = spec["crop"]
         img = img[y0:y1, x0:x1]
@@ -142,9 +134,9 @@ def bone_mask(ink: np.ndarray, spec: dict) -> np.ndarray:
     k = spec.get("close", 10) * SCALE
     closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
     # fill enclosed holes: whatever the border cannot reach is inside the bone
-    flood = closed.copy()
-    h, w = flood.shape
-    cv2.floodFill(flood, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 255)
+    flood = cv2.copyMakeBorder(closed, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)     # a margin, so every side is outside
+    cv2.floodFill(flood, None, (0, 0), 255)
+    flood = flood[1:-1, 1:-1]
     filled = closed | cv2.bitwise_not(flood)
     o = spec.get("open", 5) * SCALE
     opened = cv2.morphologyEx(filled, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (o, o)))
@@ -163,9 +155,6 @@ def bone_mask(ink: np.ndarray, spec: dict) -> np.ndarray:
     for i, a in enumerate(areas, start=1):
         if a >= keep * areas.max():
             mask[labels == i] = 255
-    if "_region" in spec:    # a highlighted bone: only the ink over its island
-        region = cv2.resize(spec["_region"], (mask.shape[1], mask.shape[0]), interpolation=cv2.INTER_NEAREST)
-        return region
     if spec.get("hull"):     # an open plate (the frontal's broad surface): the bone is the hull of its outline
         pts = cv2.findNonZero(mask)
         hull = cv2.convexHull(pts)
@@ -212,20 +201,92 @@ def to_d(path, fit) -> str:
     return " ".join(parts)
 
 
+def region_of(spec: dict, shape: tuple) -> np.ndarray:
+    """The bone's own area on the plate, in source px: a hand-drawn outline, or the yellow island of a highlighted plate."""
+    region = np.zeros(shape[:2], np.uint8)
+    if "region" in spec:
+        cv2.fillPoly(region, [np.array(spec["region"], np.int32)], 255)
+        return region
+    b, g, r = [c.astype(int) for c in cv2.split(cv2.imread(str(FIG / spec["highlight"])))]
+    yellow = ((r > 150) & (g > 130) & (b < 110)).astype(np.uint8)
+    red = ((r - np.maximum(g, b)) > 60).astype(np.uint8)                       # an attachment mark on the bone is bone too
+    yellow |= red & cv2.dilate(yellow, np.ones((9, 9), np.uint8))
+    yellow = cv2.morphologyEx(yellow, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    yellow = cv2.morphologyEx(yellow, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels, stats, cent = cv2.connectedComponentsWithStats(yellow)
+    islands = sorted([i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] > 700], key=lambda i: cent[i][0])
+    outlines, _ = cv2.findContours((labels == islands[spec["pick"]]).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(region, [max(outlines, key=cv2.contourArea)], -1, 255, -1)
+    return cv2.dilate(region, np.ones((3, 3), np.uint8), iterations=2)       # the yellow stops at the ink outline
+
+
+def trace_region(spec: dict) -> tuple[np.ndarray, np.ndarray, int]:
+    """Ink and silhouette of one bone cut out of a crowded plate: nothing of its neighbours, labels or leader lines."""
+    img = load({"file": spec["file"]})
+    region = region_of(spec, img.shape)
+    b, g, r = [c.astype(int) for c in cv2.split(img)]
+    red = ((r - np.maximum(g, b)) > 40).astype(np.uint8)
+    marks = 2 * int(spec.get("marks", 1)) + 1
+    gray = img.max(axis=2)
+    gray[cv2.dilate(red, np.ones((marks, marks), np.uint8)) > 0] = 255
+    for x0, y0, x1, y1 in spec.get("erase", []):
+        gray[y0:y1, x0:x1] = 255
+    x, y, w, h = cv2.boundingRect(region)
+    pad = 8
+    x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(img.shape[1], x + w + pad), min(img.shape[0], y + h + pad)
+    k = int(np.clip(round(1000 / max(w, h)), 2, 14))                          # work near the size of the glyph's canvas
+    big = cv2.resize(gray[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+    big = cv2.copyMakeBorder(cv2.GaussianBlur(big, (0, 0), k * 0.35), k, k, k, k, cv2.BORDER_CONSTANT, value=255)
+    area = cv2.resize(region[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR)
+    area = cv2.copyMakeBorder((cv2.GaussianBlur(area, (0, 0), k) > 127).astype(np.uint8) * 255, k, k, k, k, cv2.BORDER_CONSTANT)
+    disk = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(r) + 1, 2 * int(r) + 1))
+    near = cv2.dilate(area, disk(k * 0.8))
+    ink = cv2.bitwise_and((big < spec.get("threshold", 140)).astype(np.uint8) * 255, near)
+    # the silhouette: what the outside cannot reach past the ink; an outline with gaps falls back to the region itself
+    body = cv2.erode(area, disk(k * (1.4 if "highlight" in spec else 0.4)))
+    for gap in (1.5, 3, 5):
+        closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, disk(k * gap))
+        flood = closed.copy()
+        cv2.floodFill(flood, None, (0, 0), 255)
+        filled = cv2.morphologyEx(closed | cv2.bitwise_not(flood), cv2.MORPH_OPEN, disk(k * 1.5))
+        if cv2.countNonZero(cv2.bitwise_and(filled, area)) > 0.96 * cv2.countNonZero(area):
+            body = filled
+            break
+    outlines, _ = cv2.findContours(body, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    body = np.zeros_like(body)
+    cv2.drawContours(body, [max(outlines, key=cv2.contourArea)], -1, 255, -1)
+    ink = cv2.bitwise_and(ink, cv2.dilate(body, disk(k * 0.5)))
+    if spec.get("drop"):          # lettering and dotted attachment lines: loose ink no longer than this many source px
+        n, labels, stats, _ = cv2.connectedComponentsWithStats(ink)
+        small = np.maximum(stats[:, cv2.CC_STAT_WIDTH], stats[:, cv2.CC_STAT_HEIGHT]) < spec["drop"] * k
+        small[0] = False
+        ink[small[labels]] = 0
+    if spec.get("outline"):
+        edge = np.zeros_like(ink)
+        cv2.drawContours(edge, [max(outlines, key=cv2.contourArea)], -1, 255, max(2, int(k * 1.3)))
+        ink = cv2.bitwise_or(ink, edge)
+    return ink, body, k
+
+
 def trace_figure(spec: dict) -> dict:
     """Trace one figure once; return the path data both ways round (as drawn, and mirrored)."""
     spec = dict(spec)
-    img = load(spec)
-    ink = ink_of(img, spec)
-    mask = bone_mask(ink, spec)
-    art = cv2.bitwise_and(ink, mask)
+    if "region" in spec or "highlight" in spec:
+        art, mask, k = trace_region(spec)
+        speck, shrink = max(6, int(k * k * 0.5)), max(1, k // 2)
+    else:
+        img = load(spec)
+        ink = ink_of(img, spec)
+        mask = bone_mask(ink, spec)
+        art = cv2.bitwise_and(ink, mask)
+        speck, shrink = 6 * SCALE, 2 * SCALE
     ys, xs = np.nonzero(mask)
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     s = 880 / max(x1 - x0, y1 - y0)
     ox = 500 - (x0 + x1) / 2 * s
     oy = 500 - (y0 + y1) / 2 * s
-    ink_path = trace(art, spec.get("turd", 6 * SCALE))
-    sil_path = trace(cv2.erode(mask, np.ones((2 * SCALE, 2 * SCALE), np.uint8)), 400)
+    ink_path = trace(art, spec.get("turd", speck))
+    sil_path = trace(cv2.erode(mask, np.ones((shrink, shrink), np.uint8)), 400)
     out = {}
     for mirror in (False, True):
         def fit(x, y, mirror=mirror):

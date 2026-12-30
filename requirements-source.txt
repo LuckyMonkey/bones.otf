@@ -1,3 +1,7 @@
-# Optional only: needed to regenerate glyphs/gray-trace/*.svg from the checked-in
-# public-domain plate scans. Normal font builds use the committed SVG masters.
+# Optional only: needed to redraw glyphs/gray-trace/*.svg and glyphs/small/*.svg from the checked-in public-domain
+# plate scans. Normal font builds use the committed SVG masters. rsvg-convert must be installed too.
 opencv-python-headless>=4.8
+numpy
+potracer
+PyYAML
+fonttools

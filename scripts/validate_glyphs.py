@@ -20,8 +20,7 @@ def main() -> int:
     data = yaml.safe_load((ROOT / "ontology/anatomy.yaml").read_text())
     checked = 0
     for item in data["objects"]:
-        for key in ("monochrome", "color"):
-            path = ROOT / item["glyph"][key]
+        for path in (ROOT / item["glyph"]["monochrome"], ROOT / item["glyph"]["color"], ROOT / "glyphs/small" / (item["id"].split(":", 1)[1] + ".svg")):
             if not path.is_file():
                 raise SystemExit(f"missing SVG: {path}")
             text = path.read_text(encoding="utf-8")
