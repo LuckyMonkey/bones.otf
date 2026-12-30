@@ -8,7 +8,7 @@ What is next, in order, and why.
 2. **Trace the organs again.** The bones are traced one by one from their own figures. The 18 organs and tissues are
    still the first rough traces: some show neighbouring parts, some are cut by the edge of the plate, and both kidneys
    are the same drawing. This is the weakest part of the set.
-3. **Clean the last labels.** A few bones still carry stray letters from the plate (C3, ethmoid, lacrimal, patella,
+3. **Trace the tibia again and clean the last labels.** The tibia is cut off along one side. A few bones still carry stray letters from the plate (C3, ethmoid, lacrimal, patella,
    zygomatic, vomer, palatine, maxilla, temporal, frontal).
 4. **A first tagged release and an npm package.** Both need the owner's decision. The package is ready in
    `packages/js`; without a tag nobody can depend on a fixed version.

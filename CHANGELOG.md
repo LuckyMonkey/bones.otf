@@ -37,7 +37,8 @@ Not a release yet. Every ID, character and shortcode that the public site has se
 - The PostScript name of the color font contained a space, and the fonts had no unique ID, licence text or address.
 - The `.otf` letters all had the width of a full symbol.
 - The heart is U+E012; the guide said U+E010. The catalog's link to the demo led to a missing page.
-- Arm and leg bones on the demo skeleton were a third of their proper length, and the shortcode sample was not shaped.
+- Arm and leg bones on the demo skeleton were far too short. The heads of the femur and humerus pointed outwards, the fibula was on the inner side of
+  the tibia, and the shortcode sample was not shaped.
 - `font/OFL.txt` was a summary. It is now the licence.
 
 ### Earlier in this version
