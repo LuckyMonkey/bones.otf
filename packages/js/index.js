@@ -18,8 +18,10 @@ const registry = [
     "shortcode": ":skull:",
     "glyph_name": "anatomy_skull",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/skull.svg",
     "color_svg": "glyphs/color/skull.svg",
+    "small_svg": "glyphs/small/skull.svg",
     "external_ids": {
       "uberon": "UBERON:0003129"
     },
@@ -50,8 +52,10 @@ const registry = [
     "shortcode": ":mandible:",
     "glyph_name": "anatomy_mandible",
     "glyph_base": "mandible",
+    "region": "skull",
     "svg": "glyphs/mono/mandible.svg",
     "color_svg": "glyphs/color/mandible.svg",
+    "small_svg": "glyphs/small/mandible.svg",
     "external_ids": {
       "uberon": "UBERON:0001684"
     },
@@ -83,8 +87,10 @@ const registry = [
     "shortcode": ":clavicle:",
     "glyph_name": "anatomy_clavicle",
     "glyph_base": "clavicle",
+    "region": "upper-limb",
     "svg": "glyphs/mono/clavicle.svg",
     "color_svg": "glyphs/color/clavicle.svg",
+    "small_svg": "glyphs/small/clavicle.svg",
     "external_ids": {
       "uberon": "UBERON:0001105"
     },
@@ -115,8 +121,10 @@ const registry = [
     "shortcode": ":scapula:",
     "glyph_name": "anatomy_scapula",
     "glyph_base": "scapula",
+    "region": "upper-limb",
     "svg": "glyphs/mono/scapula.svg",
     "color_svg": "glyphs/color/scapula.svg",
+    "small_svg": "glyphs/small/scapula.svg",
     "external_ids": {
       "uberon": "UBERON:0006849"
     },
@@ -147,8 +155,10 @@ const registry = [
     "shortcode": ":sternum:",
     "glyph_name": "anatomy_sternum",
     "glyph_base": "sternum",
+    "region": "thorax",
     "svg": "glyphs/mono/sternum.svg",
     "color_svg": "glyphs/color/sternum.svg",
+    "small_svg": "glyphs/small/sternum.svg",
     "external_ids": {
       "uberon": "UBERON:0000975"
     },
@@ -179,8 +189,10 @@ const registry = [
     "shortcode": ":rib:",
     "glyph_name": "anatomy_rib",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/rib.svg",
     "color_svg": "glyphs/color/rib.svg",
+    "small_svg": "glyphs/small/rib.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -211,8 +223,10 @@ const registry = [
     "shortcode": ":vertebra:",
     "glyph_name": "anatomy_vertebra",
     "glyph_base": "vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/vertebra.svg",
     "color_svg": "glyphs/color/vertebra.svg",
+    "small_svg": "glyphs/small/vertebra.svg",
     "external_ids": {
       "uberon": "UBERON:0002412"
     },
@@ -243,8 +257,10 @@ const registry = [
     "shortcode": ":humerus:",
     "glyph_name": "anatomy_humerus",
     "glyph_base": "humerus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/humerus.svg",
     "color_svg": "glyphs/color/humerus.svg",
+    "small_svg": "glyphs/small/humerus.svg",
     "external_ids": {
       "uberon": "UBERON:0000976"
     },
@@ -275,8 +291,10 @@ const registry = [
     "shortcode": ":radius:",
     "glyph_name": "anatomy_radius",
     "glyph_base": "radius",
+    "region": "upper-limb",
     "svg": "glyphs/mono/radius.svg",
     "color_svg": "glyphs/color/radius.svg",
+    "small_svg": "glyphs/small/radius.svg",
     "external_ids": {
       "uberon": "UBERON:0001423"
     },
@@ -307,8 +325,10 @@ const registry = [
     "shortcode": ":ulna:",
     "glyph_name": "anatomy_ulna",
     "glyph_base": "ulna",
+    "region": "upper-limb",
     "svg": "glyphs/mono/ulna.svg",
     "color_svg": "glyphs/color/ulna.svg",
+    "small_svg": "glyphs/small/ulna.svg",
     "external_ids": {
       "uberon": "UBERON:0001424"
     },
@@ -340,8 +360,10 @@ const registry = [
     "shortcode": ":pelvis:",
     "glyph_name": "anatomy_pelvis",
     "glyph_base": "pelvis",
+    "region": "lower-limb",
     "svg": "glyphs/mono/pelvis.svg",
     "color_svg": "glyphs/color/pelvis.svg",
+    "small_svg": "glyphs/small/pelvis.svg",
     "external_ids": {
       "uberon": "UBERON:0001270"
     },
@@ -372,8 +394,10 @@ const registry = [
     "shortcode": ":femur:",
     "glyph_name": "anatomy_femur",
     "glyph_base": "femur",
+    "region": "lower-limb",
     "svg": "glyphs/mono/femur.svg",
     "color_svg": "glyphs/color/femur.svg",
+    "small_svg": "glyphs/small/femur.svg",
     "external_ids": {
       "uberon": "UBERON:0000981"
     },
@@ -404,8 +428,10 @@ const registry = [
     "shortcode": ":left_femur:",
     "glyph_name": "anatomy_left_femur",
     "glyph_base": "femur",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_femur.svg",
     "color_svg": "glyphs/color/left_femur.svg",
+    "small_svg": "glyphs/small/left_femur.svg",
     "external_ids": {
       "uberon": "UBERON:0000981"
     },
@@ -436,8 +462,10 @@ const registry = [
     "shortcode": ":right_femur:",
     "glyph_name": "anatomy_right_femur",
     "glyph_base": "femur",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_femur.svg",
     "color_svg": "glyphs/color/right_femur.svg",
+    "small_svg": "glyphs/small/right_femur.svg",
     "external_ids": {
       "uberon": "UBERON:0000981"
     },
@@ -468,8 +496,10 @@ const registry = [
     "shortcode": ":patella:",
     "glyph_name": "anatomy_patella",
     "glyph_base": "patella",
+    "region": "lower-limb",
     "svg": "glyphs/mono/patella.svg",
     "color_svg": "glyphs/color/patella.svg",
+    "small_svg": "glyphs/small/patella.svg",
     "external_ids": {
       "uberon": "UBERON:0002446"
     },
@@ -500,8 +530,10 @@ const registry = [
     "shortcode": ":tibia:",
     "glyph_name": "anatomy_tibia",
     "glyph_base": "tibia",
+    "region": "lower-limb",
     "svg": "glyphs/mono/tibia.svg",
     "color_svg": "glyphs/color/tibia.svg",
+    "small_svg": "glyphs/small/tibia.svg",
     "external_ids": {
       "uberon": "UBERON:0000979"
     },
@@ -532,8 +564,10 @@ const registry = [
     "shortcode": ":fibula:",
     "glyph_name": "anatomy_fibula",
     "glyph_base": "fibula",
+    "region": "lower-limb",
     "svg": "glyphs/mono/fibula.svg",
     "color_svg": "glyphs/color/fibula.svg",
+    "small_svg": "glyphs/small/fibula.svg",
     "external_ids": {
       "uberon": "UBERON:0001446"
     },
@@ -564,8 +598,10 @@ const registry = [
     "shortcode": ":frontal:",
     "glyph_name": "anatomy_frontal",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/frontal.svg",
     "color_svg": "glyphs/color/frontal.svg",
+    "small_svg": "glyphs/small/frontal.svg",
     "external_ids": {
       "uberon": "UBERON:0000209"
     },
@@ -596,8 +632,10 @@ const registry = [
     "shortcode": ":parietal:",
     "glyph_name": "anatomy_parietal",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/parietal.svg",
     "color_svg": "glyphs/color/parietal.svg",
+    "small_svg": "glyphs/small/parietal.svg",
     "external_ids": {
       "uberon": "UBERON:0000210"
     },
@@ -628,8 +666,10 @@ const registry = [
     "shortcode": ":temporal:",
     "glyph_name": "anatomy_temporal",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/temporal.svg",
     "color_svg": "glyphs/color/temporal.svg",
+    "small_svg": "glyphs/small/temporal.svg",
     "external_ids": {
       "uberon": "UBERON:0001678"
     },
@@ -660,8 +700,10 @@ const registry = [
     "shortcode": ":occipital:",
     "glyph_name": "anatomy_occipital",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/occipital.svg",
     "color_svg": "glyphs/color/occipital.svg",
+    "small_svg": "glyphs/small/occipital.svg",
     "external_ids": {
       "uberon": "UBERON:0001676"
     },
@@ -692,8 +734,10 @@ const registry = [
     "shortcode": ":sphenoid:",
     "glyph_name": "anatomy_sphenoid",
     "glyph_base": "sphenoid",
+    "region": "skull",
     "svg": "glyphs/mono/sphenoid.svg",
     "color_svg": "glyphs/color/sphenoid.svg",
+    "small_svg": "glyphs/small/sphenoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001677"
     },
@@ -724,8 +768,10 @@ const registry = [
     "shortcode": ":ethmoid:",
     "glyph_name": "anatomy_ethmoid",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/ethmoid.svg",
     "color_svg": "glyphs/color/ethmoid.svg",
+    "small_svg": "glyphs/small/ethmoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001679"
     },
@@ -756,8 +802,10 @@ const registry = [
     "shortcode": ":nasal:",
     "glyph_name": "anatomy_nasal",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/nasal.svg",
     "color_svg": "glyphs/color/nasal.svg",
+    "small_svg": "glyphs/small/nasal.svg",
     "external_ids": {
       "uberon": "UBERON:0001681"
     },
@@ -788,8 +836,10 @@ const registry = [
     "shortcode": ":maxilla:",
     "glyph_name": "anatomy_maxilla",
     "glyph_base": "zygomatic",
+    "region": "skull",
     "svg": "glyphs/mono/maxilla.svg",
     "color_svg": "glyphs/color/maxilla.svg",
+    "small_svg": "glyphs/small/maxilla.svg",
     "external_ids": {
       "uberon": "UBERON:0002397"
     },
@@ -820,8 +870,10 @@ const registry = [
     "shortcode": ":zygomatic:",
     "glyph_name": "anatomy_zygomatic",
     "glyph_base": "zygomatic",
+    "region": "skull",
     "svg": "glyphs/mono/zygomatic.svg",
     "color_svg": "glyphs/color/zygomatic.svg",
+    "small_svg": "glyphs/small/zygomatic.svg",
     "external_ids": {
       "uberon": "UBERON:0004654"
     },
@@ -852,8 +904,10 @@ const registry = [
     "shortcode": ":lacrimal:",
     "glyph_name": "anatomy_lacrimal",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/lacrimal.svg",
     "color_svg": "glyphs/color/lacrimal.svg",
+    "small_svg": "glyphs/small/lacrimal.svg",
     "external_ids": {
       "uberon": "UBERON:0001680"
     },
@@ -884,8 +938,10 @@ const registry = [
     "shortcode": ":palatine:",
     "glyph_name": "anatomy_palatine",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/palatine.svg",
     "color_svg": "glyphs/color/palatine.svg",
+    "small_svg": "glyphs/small/palatine.svg",
     "external_ids": {
       "uberon": "UBERON:0001682"
     },
@@ -916,8 +972,10 @@ const registry = [
     "shortcode": ":vomer:",
     "glyph_name": "anatomy_vomer",
     "glyph_base": "skull",
+    "region": "skull",
     "svg": "glyphs/mono/vomer.svg",
     "color_svg": "glyphs/color/vomer.svg",
+    "small_svg": "glyphs/small/vomer.svg",
     "external_ids": {
       "uberon": "UBERON:0002396"
     },
@@ -948,8 +1006,10 @@ const registry = [
     "shortcode": ":hyoid:",
     "glyph_name": "anatomy_hyoid",
     "glyph_base": "mandible",
+    "region": "skull",
     "svg": "glyphs/mono/hyoid.svg",
     "color_svg": "glyphs/color/hyoid.svg",
+    "small_svg": "glyphs/small/hyoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001685"
     },
@@ -981,8 +1041,10 @@ const registry = [
     "shortcode": ":c1_atlas:",
     "glyph_name": "anatomy_c1_atlas",
     "glyph_base": "atlas",
+    "region": "spine",
     "svg": "glyphs/mono/c1_atlas.svg",
     "color_svg": "glyphs/color/c1_atlas.svg",
+    "small_svg": "glyphs/small/c1_atlas.svg",
     "external_ids": {
       "uberon": "UBERON:0001092"
     },
@@ -1014,8 +1076,10 @@ const registry = [
     "shortcode": ":c2_axis:",
     "glyph_name": "anatomy_c2_axis",
     "glyph_base": "axis",
+    "region": "spine",
     "svg": "glyphs/mono/c2_axis.svg",
     "color_svg": "glyphs/color/c2_axis.svg",
+    "small_svg": "glyphs/small/c2_axis.svg",
     "external_ids": {
       "uberon": "UBERON:0001093"
     },
@@ -1046,8 +1110,10 @@ const registry = [
     "shortcode": ":c3:",
     "glyph_name": "anatomy_c3",
     "glyph_base": "cervical_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/c3.svg",
     "color_svg": "glyphs/color/c3.svg",
+    "small_svg": "glyphs/small/c3.svg",
     "external_ids": {
       "uberon": "UBERON:0004612"
     },
@@ -1078,8 +1144,10 @@ const registry = [
     "shortcode": ":c4:",
     "glyph_name": "anatomy_c4",
     "glyph_base": "cervical_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/c4.svg",
     "color_svg": "glyphs/color/c4.svg",
+    "small_svg": "glyphs/small/c4.svg",
     "external_ids": {
       "uberon": "UBERON:0002413"
     },
@@ -1110,8 +1178,10 @@ const registry = [
     "shortcode": ":c5:",
     "glyph_name": "anatomy_c5",
     "glyph_base": "cervical_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/c5.svg",
     "color_svg": "glyphs/color/c5.svg",
+    "small_svg": "glyphs/small/c5.svg",
     "external_ids": {
       "uberon": "UBERON:0002413"
     },
@@ -1142,8 +1212,10 @@ const registry = [
     "shortcode": ":c6:",
     "glyph_name": "anatomy_c6",
     "glyph_base": "cervical_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/c6.svg",
     "color_svg": "glyphs/color/c6.svg",
+    "small_svg": "glyphs/small/c6.svg",
     "external_ids": {
       "uberon": "UBERON:0002413"
     },
@@ -1174,8 +1246,10 @@ const registry = [
     "shortcode": ":c7:",
     "glyph_name": "anatomy_c7",
     "glyph_base": "cervical_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/c7.svg",
     "color_svg": "glyphs/color/c7.svg",
+    "small_svg": "glyphs/small/c7.svg",
     "external_ids": {
       "uberon": "UBERON:0002413"
     },
@@ -1206,8 +1280,10 @@ const registry = [
     "shortcode": ":t1:",
     "glyph_name": "anatomy_t1",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t1.svg",
     "color_svg": "glyphs/color/t1.svg",
+    "small_svg": "glyphs/small/t1.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1238,8 +1314,10 @@ const registry = [
     "shortcode": ":t2:",
     "glyph_name": "anatomy_t2",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t2.svg",
     "color_svg": "glyphs/color/t2.svg",
+    "small_svg": "glyphs/small/t2.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1270,8 +1348,10 @@ const registry = [
     "shortcode": ":t3:",
     "glyph_name": "anatomy_t3",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t3.svg",
     "color_svg": "glyphs/color/t3.svg",
+    "small_svg": "glyphs/small/t3.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1302,8 +1382,10 @@ const registry = [
     "shortcode": ":t4:",
     "glyph_name": "anatomy_t4",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t4.svg",
     "color_svg": "glyphs/color/t4.svg",
+    "small_svg": "glyphs/small/t4.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1334,8 +1416,10 @@ const registry = [
     "shortcode": ":t5:",
     "glyph_name": "anatomy_t5",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t5.svg",
     "color_svg": "glyphs/color/t5.svg",
+    "small_svg": "glyphs/small/t5.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1366,8 +1450,10 @@ const registry = [
     "shortcode": ":t6:",
     "glyph_name": "anatomy_t6",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t6.svg",
     "color_svg": "glyphs/color/t6.svg",
+    "small_svg": "glyphs/small/t6.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1398,8 +1484,10 @@ const registry = [
     "shortcode": ":t7:",
     "glyph_name": "anatomy_t7",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t7.svg",
     "color_svg": "glyphs/color/t7.svg",
+    "small_svg": "glyphs/small/t7.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1430,8 +1518,10 @@ const registry = [
     "shortcode": ":t8:",
     "glyph_name": "anatomy_t8",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t8.svg",
     "color_svg": "glyphs/color/t8.svg",
+    "small_svg": "glyphs/small/t8.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1462,8 +1552,10 @@ const registry = [
     "shortcode": ":t9:",
     "glyph_name": "anatomy_t9",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t9.svg",
     "color_svg": "glyphs/color/t9.svg",
+    "small_svg": "glyphs/small/t9.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1494,8 +1586,10 @@ const registry = [
     "shortcode": ":t10:",
     "glyph_name": "anatomy_t10",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t10.svg",
     "color_svg": "glyphs/color/t10.svg",
+    "small_svg": "glyphs/small/t10.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1526,8 +1620,10 @@ const registry = [
     "shortcode": ":t11:",
     "glyph_name": "anatomy_t11",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t11.svg",
     "color_svg": "glyphs/color/t11.svg",
+    "small_svg": "glyphs/small/t11.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1558,8 +1654,10 @@ const registry = [
     "shortcode": ":t12:",
     "glyph_name": "anatomy_t12",
     "glyph_base": "thoracic_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/t12.svg",
     "color_svg": "glyphs/color/t12.svg",
+    "small_svg": "glyphs/small/t12.svg",
     "external_ids": {
       "uberon": "UBERON:0002347"
     },
@@ -1590,8 +1688,10 @@ const registry = [
     "shortcode": ":l1:",
     "glyph_name": "anatomy_l1",
     "glyph_base": "lumbar_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/l1.svg",
     "color_svg": "glyphs/color/l1.svg",
+    "small_svg": "glyphs/small/l1.svg",
     "external_ids": {
       "uberon": "UBERON:0002414"
     },
@@ -1622,8 +1722,10 @@ const registry = [
     "shortcode": ":l2:",
     "glyph_name": "anatomy_l2",
     "glyph_base": "lumbar_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/l2.svg",
     "color_svg": "glyphs/color/l2.svg",
+    "small_svg": "glyphs/small/l2.svg",
     "external_ids": {
       "uberon": "UBERON:0002414"
     },
@@ -1654,8 +1756,10 @@ const registry = [
     "shortcode": ":l3:",
     "glyph_name": "anatomy_l3",
     "glyph_base": "lumbar_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/l3.svg",
     "color_svg": "glyphs/color/l3.svg",
+    "small_svg": "glyphs/small/l3.svg",
     "external_ids": {
       "uberon": "UBERON:0002414"
     },
@@ -1686,8 +1790,10 @@ const registry = [
     "shortcode": ":l4:",
     "glyph_name": "anatomy_l4",
     "glyph_base": "lumbar_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/l4.svg",
     "color_svg": "glyphs/color/l4.svg",
+    "small_svg": "glyphs/small/l4.svg",
     "external_ids": {
       "uberon": "UBERON:0002414"
     },
@@ -1718,8 +1824,10 @@ const registry = [
     "shortcode": ":l5:",
     "glyph_name": "anatomy_l5",
     "glyph_base": "lumbar_vertebra",
+    "region": "spine",
     "svg": "glyphs/mono/l5.svg",
     "color_svg": "glyphs/color/l5.svg",
+    "small_svg": "glyphs/small/l5.svg",
     "external_ids": {
       "uberon": "UBERON:0002414"
     },
@@ -1750,8 +1858,10 @@ const registry = [
     "shortcode": ":sacrum:",
     "glyph_name": "anatomy_sacrum",
     "glyph_base": "sacrum",
+    "region": "spine",
     "svg": "glyphs/mono/sacrum.svg",
     "color_svg": "glyphs/color/sacrum.svg",
+    "small_svg": "glyphs/small/sacrum.svg",
     "external_ids": {
       "uberon": "UBERON:0003690"
     },
@@ -1782,8 +1892,10 @@ const registry = [
     "shortcode": ":coccyx:",
     "glyph_name": "anatomy_coccyx",
     "glyph_base": "coccyx",
+    "region": "spine",
     "svg": "glyphs/mono/coccyx.svg",
     "color_svg": "glyphs/color/coccyx.svg",
+    "small_svg": "glyphs/small/coccyx.svg",
     "external_ids": {
       "uberon": "UBERON:0001350"
     },
@@ -1814,8 +1926,10 @@ const registry = [
     "shortcode": ":left_rib_1:",
     "glyph_name": "anatomy_left_rib_1",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_1.svg",
     "color_svg": "glyphs/color/left_rib_1.svg",
+    "small_svg": "glyphs/small/left_rib_1.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -1846,8 +1960,10 @@ const registry = [
     "shortcode": ":right_rib_1:",
     "glyph_name": "anatomy_right_rib_1",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_1.svg",
     "color_svg": "glyphs/color/right_rib_1.svg",
+    "small_svg": "glyphs/small/right_rib_1.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -1878,8 +1994,10 @@ const registry = [
     "shortcode": ":left_rib_2:",
     "glyph_name": "anatomy_left_rib_2",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_2.svg",
     "color_svg": "glyphs/color/left_rib_2.svg",
+    "small_svg": "glyphs/small/left_rib_2.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -1910,8 +2028,10 @@ const registry = [
     "shortcode": ":right_rib_2:",
     "glyph_name": "anatomy_right_rib_2",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_2.svg",
     "color_svg": "glyphs/color/right_rib_2.svg",
+    "small_svg": "glyphs/small/right_rib_2.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -1942,8 +2062,10 @@ const registry = [
     "shortcode": ":left_rib_3:",
     "glyph_name": "anatomy_left_rib_3",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_3.svg",
     "color_svg": "glyphs/color/left_rib_3.svg",
+    "small_svg": "glyphs/small/left_rib_3.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -1974,8 +2096,10 @@ const registry = [
     "shortcode": ":right_rib_3:",
     "glyph_name": "anatomy_right_rib_3",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_3.svg",
     "color_svg": "glyphs/color/right_rib_3.svg",
+    "small_svg": "glyphs/small/right_rib_3.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2006,8 +2130,10 @@ const registry = [
     "shortcode": ":left_rib_4:",
     "glyph_name": "anatomy_left_rib_4",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_4.svg",
     "color_svg": "glyphs/color/left_rib_4.svg",
+    "small_svg": "glyphs/small/left_rib_4.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2038,8 +2164,10 @@ const registry = [
     "shortcode": ":right_rib_4:",
     "glyph_name": "anatomy_right_rib_4",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_4.svg",
     "color_svg": "glyphs/color/right_rib_4.svg",
+    "small_svg": "glyphs/small/right_rib_4.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2070,8 +2198,10 @@ const registry = [
     "shortcode": ":left_rib_5:",
     "glyph_name": "anatomy_left_rib_5",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_5.svg",
     "color_svg": "glyphs/color/left_rib_5.svg",
+    "small_svg": "glyphs/small/left_rib_5.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2102,8 +2232,10 @@ const registry = [
     "shortcode": ":right_rib_5:",
     "glyph_name": "anatomy_right_rib_5",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_5.svg",
     "color_svg": "glyphs/color/right_rib_5.svg",
+    "small_svg": "glyphs/small/right_rib_5.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2134,8 +2266,10 @@ const registry = [
     "shortcode": ":left_rib_6:",
     "glyph_name": "anatomy_left_rib_6",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_6.svg",
     "color_svg": "glyphs/color/left_rib_6.svg",
+    "small_svg": "glyphs/small/left_rib_6.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2166,8 +2300,10 @@ const registry = [
     "shortcode": ":right_rib_6:",
     "glyph_name": "anatomy_right_rib_6",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_6.svg",
     "color_svg": "glyphs/color/right_rib_6.svg",
+    "small_svg": "glyphs/small/right_rib_6.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2198,8 +2334,10 @@ const registry = [
     "shortcode": ":left_rib_7:",
     "glyph_name": "anatomy_left_rib_7",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_7.svg",
     "color_svg": "glyphs/color/left_rib_7.svg",
+    "small_svg": "glyphs/small/left_rib_7.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2230,8 +2368,10 @@ const registry = [
     "shortcode": ":right_rib_7:",
     "glyph_name": "anatomy_right_rib_7",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_7.svg",
     "color_svg": "glyphs/color/right_rib_7.svg",
+    "small_svg": "glyphs/small/right_rib_7.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2262,8 +2402,10 @@ const registry = [
     "shortcode": ":left_rib_8:",
     "glyph_name": "anatomy_left_rib_8",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_8.svg",
     "color_svg": "glyphs/color/left_rib_8.svg",
+    "small_svg": "glyphs/small/left_rib_8.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2294,8 +2436,10 @@ const registry = [
     "shortcode": ":right_rib_8:",
     "glyph_name": "anatomy_right_rib_8",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_8.svg",
     "color_svg": "glyphs/color/right_rib_8.svg",
+    "small_svg": "glyphs/small/right_rib_8.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2326,8 +2470,10 @@ const registry = [
     "shortcode": ":left_rib_9:",
     "glyph_name": "anatomy_left_rib_9",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_9.svg",
     "color_svg": "glyphs/color/left_rib_9.svg",
+    "small_svg": "glyphs/small/left_rib_9.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2358,8 +2504,10 @@ const registry = [
     "shortcode": ":right_rib_9:",
     "glyph_name": "anatomy_right_rib_9",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_9.svg",
     "color_svg": "glyphs/color/right_rib_9.svg",
+    "small_svg": "glyphs/small/right_rib_9.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2390,8 +2538,10 @@ const registry = [
     "shortcode": ":left_rib_10:",
     "glyph_name": "anatomy_left_rib_10",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_10.svg",
     "color_svg": "glyphs/color/left_rib_10.svg",
+    "small_svg": "glyphs/small/left_rib_10.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2422,8 +2572,10 @@ const registry = [
     "shortcode": ":right_rib_10:",
     "glyph_name": "anatomy_right_rib_10",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_10.svg",
     "color_svg": "glyphs/color/right_rib_10.svg",
+    "small_svg": "glyphs/small/right_rib_10.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2454,8 +2606,10 @@ const registry = [
     "shortcode": ":left_rib_11:",
     "glyph_name": "anatomy_left_rib_11",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_11.svg",
     "color_svg": "glyphs/color/left_rib_11.svg",
+    "small_svg": "glyphs/small/left_rib_11.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2486,8 +2640,10 @@ const registry = [
     "shortcode": ":right_rib_11:",
     "glyph_name": "anatomy_right_rib_11",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_11.svg",
     "color_svg": "glyphs/color/right_rib_11.svg",
+    "small_svg": "glyphs/small/right_rib_11.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2518,8 +2674,10 @@ const registry = [
     "shortcode": ":left_rib_12:",
     "glyph_name": "anatomy_left_rib_12",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/left_rib_12.svg",
     "color_svg": "glyphs/color/left_rib_12.svg",
+    "small_svg": "glyphs/small/left_rib_12.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2550,8 +2708,10 @@ const registry = [
     "shortcode": ":right_rib_12:",
     "glyph_name": "anatomy_right_rib_12",
     "glyph_base": "rib",
+    "region": "thorax",
     "svg": "glyphs/mono/right_rib_12.svg",
     "color_svg": "glyphs/color/right_rib_12.svg",
+    "small_svg": "glyphs/small/right_rib_12.svg",
     "external_ids": {
       "uberon": "UBERON:0002228"
     },
@@ -2582,8 +2742,10 @@ const registry = [
     "shortcode": ":left_scaphoid:",
     "glyph_name": "anatomy_left_scaphoid",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_scaphoid.svg",
     "color_svg": "glyphs/color/left_scaphoid.svg",
+    "small_svg": "glyphs/small/left_scaphoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2614,8 +2776,10 @@ const registry = [
     "shortcode": ":right_scaphoid:",
     "glyph_name": "anatomy_right_scaphoid",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_scaphoid.svg",
     "color_svg": "glyphs/color/right_scaphoid.svg",
+    "small_svg": "glyphs/small/right_scaphoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2646,8 +2810,10 @@ const registry = [
     "shortcode": ":left_lunate:",
     "glyph_name": "anatomy_left_lunate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_lunate.svg",
     "color_svg": "glyphs/color/left_lunate.svg",
+    "small_svg": "glyphs/small/left_lunate.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2678,8 +2844,10 @@ const registry = [
     "shortcode": ":right_lunate:",
     "glyph_name": "anatomy_right_lunate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_lunate.svg",
     "color_svg": "glyphs/color/right_lunate.svg",
+    "small_svg": "glyphs/small/right_lunate.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2710,8 +2878,10 @@ const registry = [
     "shortcode": ":left_triquetrum:",
     "glyph_name": "anatomy_left_triquetrum",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_triquetrum.svg",
     "color_svg": "glyphs/color/left_triquetrum.svg",
+    "small_svg": "glyphs/small/left_triquetrum.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2742,8 +2912,10 @@ const registry = [
     "shortcode": ":right_triquetrum:",
     "glyph_name": "anatomy_right_triquetrum",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_triquetrum.svg",
     "color_svg": "glyphs/color/right_triquetrum.svg",
+    "small_svg": "glyphs/small/right_triquetrum.svg",
     "external_ids": {
       "uberon": "UBERON:0001435"
     },
@@ -2774,8 +2946,10 @@ const registry = [
     "shortcode": ":left_pisiform:",
     "glyph_name": "anatomy_left_pisiform",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_pisiform.svg",
     "color_svg": "glyphs/color/left_pisiform.svg",
+    "small_svg": "glyphs/small/left_pisiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001429"
     },
@@ -2806,8 +2980,10 @@ const registry = [
     "shortcode": ":right_pisiform:",
     "glyph_name": "anatomy_right_pisiform",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_pisiform.svg",
     "color_svg": "glyphs/color/right_pisiform.svg",
+    "small_svg": "glyphs/small/right_pisiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001429"
     },
@@ -2838,8 +3014,10 @@ const registry = [
     "shortcode": ":left_trapezium:",
     "glyph_name": "anatomy_left_trapezium",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_trapezium.svg",
     "color_svg": "glyphs/color/left_trapezium.svg",
+    "small_svg": "glyphs/small/left_trapezium.svg",
     "external_ids": {
       "uberon": "UBERON:0001430"
     },
@@ -2870,8 +3048,10 @@ const registry = [
     "shortcode": ":right_trapezium:",
     "glyph_name": "anatomy_right_trapezium",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_trapezium.svg",
     "color_svg": "glyphs/color/right_trapezium.svg",
+    "small_svg": "glyphs/small/right_trapezium.svg",
     "external_ids": {
       "uberon": "UBERON:0001430"
     },
@@ -2902,8 +3082,10 @@ const registry = [
     "shortcode": ":left_trapezoid:",
     "glyph_name": "anatomy_left_trapezoid",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_trapezoid.svg",
     "color_svg": "glyphs/color/left_trapezoid.svg",
+    "small_svg": "glyphs/small/left_trapezoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001431"
     },
@@ -2934,8 +3116,10 @@ const registry = [
     "shortcode": ":right_trapezoid:",
     "glyph_name": "anatomy_right_trapezoid",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_trapezoid.svg",
     "color_svg": "glyphs/color/right_trapezoid.svg",
+    "small_svg": "glyphs/small/right_trapezoid.svg",
     "external_ids": {
       "uberon": "UBERON:0001431"
     },
@@ -2966,8 +3150,10 @@ const registry = [
     "shortcode": ":left_capitate:",
     "glyph_name": "anatomy_left_capitate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_capitate.svg",
     "color_svg": "glyphs/color/left_capitate.svg",
+    "small_svg": "glyphs/small/left_capitate.svg",
     "external_ids": {
       "uberon": "UBERON:0001432"
     },
@@ -2998,8 +3184,10 @@ const registry = [
     "shortcode": ":right_capitate:",
     "glyph_name": "anatomy_right_capitate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_capitate.svg",
     "color_svg": "glyphs/color/right_capitate.svg",
+    "small_svg": "glyphs/small/right_capitate.svg",
     "external_ids": {
       "uberon": "UBERON:0001432"
     },
@@ -3030,8 +3218,10 @@ const registry = [
     "shortcode": ":left_hamate:",
     "glyph_name": "anatomy_left_hamate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_hamate.svg",
     "color_svg": "glyphs/color/left_hamate.svg",
+    "small_svg": "glyphs/small/left_hamate.svg",
     "external_ids": {
       "uberon": "UBERON:0001433"
     },
@@ -3062,8 +3252,10 @@ const registry = [
     "shortcode": ":right_hamate:",
     "glyph_name": "anatomy_right_hamate",
     "glyph_base": "carpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_hamate.svg",
     "color_svg": "glyphs/color/right_hamate.svg",
+    "small_svg": "glyphs/small/right_hamate.svg",
     "external_ids": {
       "uberon": "UBERON:0001433"
     },
@@ -3094,8 +3286,10 @@ const registry = [
     "shortcode": ":left_metacarpal_1:",
     "glyph_name": "anatomy_left_metacarpal_1",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_metacarpal_1.svg",
     "color_svg": "glyphs/color/left_metacarpal_1.svg",
+    "small_svg": "glyphs/small/left_metacarpal_1.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3126,8 +3320,10 @@ const registry = [
     "shortcode": ":right_metacarpal_1:",
     "glyph_name": "anatomy_right_metacarpal_1",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_metacarpal_1.svg",
     "color_svg": "glyphs/color/right_metacarpal_1.svg",
+    "small_svg": "glyphs/small/right_metacarpal_1.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3158,8 +3354,10 @@ const registry = [
     "shortcode": ":left_metacarpal_2:",
     "glyph_name": "anatomy_left_metacarpal_2",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_metacarpal_2.svg",
     "color_svg": "glyphs/color/left_metacarpal_2.svg",
+    "small_svg": "glyphs/small/left_metacarpal_2.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3190,8 +3388,10 @@ const registry = [
     "shortcode": ":right_metacarpal_2:",
     "glyph_name": "anatomy_right_metacarpal_2",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_metacarpal_2.svg",
     "color_svg": "glyphs/color/right_metacarpal_2.svg",
+    "small_svg": "glyphs/small/right_metacarpal_2.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3222,8 +3422,10 @@ const registry = [
     "shortcode": ":left_metacarpal_3:",
     "glyph_name": "anatomy_left_metacarpal_3",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_metacarpal_3.svg",
     "color_svg": "glyphs/color/left_metacarpal_3.svg",
+    "small_svg": "glyphs/small/left_metacarpal_3.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3254,8 +3456,10 @@ const registry = [
     "shortcode": ":right_metacarpal_3:",
     "glyph_name": "anatomy_right_metacarpal_3",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_metacarpal_3.svg",
     "color_svg": "glyphs/color/right_metacarpal_3.svg",
+    "small_svg": "glyphs/small/right_metacarpal_3.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3286,8 +3490,10 @@ const registry = [
     "shortcode": ":left_metacarpal_4:",
     "glyph_name": "anatomy_left_metacarpal_4",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_metacarpal_4.svg",
     "color_svg": "glyphs/color/left_metacarpal_4.svg",
+    "small_svg": "glyphs/small/left_metacarpal_4.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3318,8 +3524,10 @@ const registry = [
     "shortcode": ":right_metacarpal_4:",
     "glyph_name": "anatomy_right_metacarpal_4",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_metacarpal_4.svg",
     "color_svg": "glyphs/color/right_metacarpal_4.svg",
+    "small_svg": "glyphs/small/right_metacarpal_4.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3350,8 +3558,10 @@ const registry = [
     "shortcode": ":left_metacarpal_5:",
     "glyph_name": "anatomy_left_metacarpal_5",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_metacarpal_5.svg",
     "color_svg": "glyphs/color/left_metacarpal_5.svg",
+    "small_svg": "glyphs/small/left_metacarpal_5.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3382,8 +3592,10 @@ const registry = [
     "shortcode": ":right_metacarpal_5:",
     "glyph_name": "anatomy_right_metacarpal_5",
     "glyph_base": "metacarpus",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_metacarpal_5.svg",
     "color_svg": "glyphs/color/right_metacarpal_5.svg",
+    "small_svg": "glyphs/small/right_metacarpal_5.svg",
     "external_ids": {
       "uberon": "UBERON:0002374"
     },
@@ -3414,8 +3626,10 @@ const registry = [
     "shortcode": ":left_thumb_proximal_phalanx:",
     "glyph_name": "anatomy_left_thumb_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_thumb_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_thumb_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_thumb_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3446,8 +3660,10 @@ const registry = [
     "shortcode": ":left_thumb_distal_phalanx:",
     "glyph_name": "anatomy_left_thumb_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_thumb_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_thumb_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_thumb_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3478,8 +3694,10 @@ const registry = [
     "shortcode": ":right_thumb_proximal_phalanx:",
     "glyph_name": "anatomy_right_thumb_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_thumb_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_thumb_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_thumb_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3510,8 +3728,10 @@ const registry = [
     "shortcode": ":right_thumb_distal_phalanx:",
     "glyph_name": "anatomy_right_thumb_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_thumb_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_thumb_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_thumb_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3542,8 +3762,10 @@ const registry = [
     "shortcode": ":left_index_proximal_phalanx:",
     "glyph_name": "anatomy_left_index_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_index_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_index_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_index_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3574,8 +3796,10 @@ const registry = [
     "shortcode": ":left_index_middle_phalanx:",
     "glyph_name": "anatomy_left_index_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_index_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_index_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_index_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3606,8 +3830,10 @@ const registry = [
     "shortcode": ":left_index_distal_phalanx:",
     "glyph_name": "anatomy_left_index_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_index_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_index_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_index_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3638,8 +3864,10 @@ const registry = [
     "shortcode": ":right_index_proximal_phalanx:",
     "glyph_name": "anatomy_right_index_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_index_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_index_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_index_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3670,8 +3898,10 @@ const registry = [
     "shortcode": ":right_index_middle_phalanx:",
     "glyph_name": "anatomy_right_index_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_index_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_index_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_index_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3702,8 +3932,10 @@ const registry = [
     "shortcode": ":right_index_distal_phalanx:",
     "glyph_name": "anatomy_right_index_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_index_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_index_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_index_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3734,8 +3966,10 @@ const registry = [
     "shortcode": ":left_middle_proximal_phalanx:",
     "glyph_name": "anatomy_left_middle_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_middle_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_middle_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_middle_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3766,8 +4000,10 @@ const registry = [
     "shortcode": ":left_middle_middle_phalanx:",
     "glyph_name": "anatomy_left_middle_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_middle_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_middle_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_middle_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3798,8 +4034,10 @@ const registry = [
     "shortcode": ":left_middle_distal_phalanx:",
     "glyph_name": "anatomy_left_middle_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_middle_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_middle_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_middle_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3830,8 +4068,10 @@ const registry = [
     "shortcode": ":right_middle_proximal_phalanx:",
     "glyph_name": "anatomy_right_middle_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_middle_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_middle_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_middle_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3862,8 +4102,10 @@ const registry = [
     "shortcode": ":right_middle_middle_phalanx:",
     "glyph_name": "anatomy_right_middle_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_middle_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_middle_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_middle_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3894,8 +4136,10 @@ const registry = [
     "shortcode": ":right_middle_distal_phalanx:",
     "glyph_name": "anatomy_right_middle_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_middle_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_middle_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_middle_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3926,8 +4170,10 @@ const registry = [
     "shortcode": ":left_ring_proximal_phalanx:",
     "glyph_name": "anatomy_left_ring_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_ring_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_ring_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_ring_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3958,8 +4204,10 @@ const registry = [
     "shortcode": ":left_ring_middle_phalanx:",
     "glyph_name": "anatomy_left_ring_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_ring_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_ring_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_ring_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -3990,8 +4238,10 @@ const registry = [
     "shortcode": ":left_ring_distal_phalanx:",
     "glyph_name": "anatomy_left_ring_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_ring_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_ring_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_ring_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4022,8 +4272,10 @@ const registry = [
     "shortcode": ":right_ring_proximal_phalanx:",
     "glyph_name": "anatomy_right_ring_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_ring_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_ring_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_ring_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4054,8 +4306,10 @@ const registry = [
     "shortcode": ":right_ring_middle_phalanx:",
     "glyph_name": "anatomy_right_ring_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_ring_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_ring_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_ring_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4086,8 +4340,10 @@ const registry = [
     "shortcode": ":right_ring_distal_phalanx:",
     "glyph_name": "anatomy_right_ring_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_ring_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_ring_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_ring_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4118,8 +4374,10 @@ const registry = [
     "shortcode": ":left_little_proximal_phalanx:",
     "glyph_name": "anatomy_left_little_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_little_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_little_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_little_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4150,8 +4408,10 @@ const registry = [
     "shortcode": ":left_little_middle_phalanx:",
     "glyph_name": "anatomy_left_little_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_little_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_little_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_little_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4182,8 +4442,10 @@ const registry = [
     "shortcode": ":left_little_distal_phalanx:",
     "glyph_name": "anatomy_left_little_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/left_little_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_little_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_little_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4214,8 +4476,10 @@ const registry = [
     "shortcode": ":right_little_proximal_phalanx:",
     "glyph_name": "anatomy_right_little_proximal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_little_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_little_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_little_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4246,8 +4510,10 @@ const registry = [
     "shortcode": ":right_little_middle_phalanx:",
     "glyph_name": "anatomy_right_little_middle_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_little_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_little_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_little_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4278,8 +4544,10 @@ const registry = [
     "shortcode": ":right_little_distal_phalanx:",
     "glyph_name": "anatomy_right_little_distal_phalanx",
     "glyph_base": "hand_phalanx",
+    "region": "upper-limb",
     "svg": "glyphs/mono/right_little_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_little_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_little_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001436"
     },
@@ -4310,8 +4578,10 @@ const registry = [
     "shortcode": ":left_talus:",
     "glyph_name": "anatomy_left_talus",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_talus.svg",
     "color_svg": "glyphs/color/left_talus.svg",
+    "small_svg": "glyphs/small/left_talus.svg",
     "external_ids": {
       "uberon": "UBERON:0002395"
     },
@@ -4342,8 +4612,10 @@ const registry = [
     "shortcode": ":right_talus:",
     "glyph_name": "anatomy_right_talus",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_talus.svg",
     "color_svg": "glyphs/color/right_talus.svg",
+    "small_svg": "glyphs/small/right_talus.svg",
     "external_ids": {
       "uberon": "UBERON:0002395"
     },
@@ -4374,8 +4646,10 @@ const registry = [
     "shortcode": ":left_calcaneus:",
     "glyph_name": "anatomy_left_calcaneus",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_calcaneus.svg",
     "color_svg": "glyphs/color/left_calcaneus.svg",
+    "small_svg": "glyphs/small/left_calcaneus.svg",
     "external_ids": {
       "uberon": "UBERON:0001450"
     },
@@ -4406,8 +4680,10 @@ const registry = [
     "shortcode": ":right_calcaneus:",
     "glyph_name": "anatomy_right_calcaneus",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_calcaneus.svg",
     "color_svg": "glyphs/color/right_calcaneus.svg",
+    "small_svg": "glyphs/small/right_calcaneus.svg",
     "external_ids": {
       "uberon": "UBERON:0001450"
     },
@@ -4438,8 +4714,10 @@ const registry = [
     "shortcode": ":left_navicular:",
     "glyph_name": "anatomy_left_navicular",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_navicular.svg",
     "color_svg": "glyphs/color/left_navicular.svg",
+    "small_svg": "glyphs/small/left_navicular.svg",
     "external_ids": {
       "uberon": "UBERON:0001451"
     },
@@ -4470,8 +4748,10 @@ const registry = [
     "shortcode": ":right_navicular:",
     "glyph_name": "anatomy_right_navicular",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_navicular.svg",
     "color_svg": "glyphs/color/right_navicular.svg",
+    "small_svg": "glyphs/small/right_navicular.svg",
     "external_ids": {
       "uberon": "UBERON:0001451"
     },
@@ -4502,8 +4782,10 @@ const registry = [
     "shortcode": ":left_cuboid:",
     "glyph_name": "anatomy_left_cuboid",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_cuboid.svg",
     "color_svg": "glyphs/color/left_cuboid.svg",
+    "small_svg": "glyphs/small/left_cuboid.svg",
     "external_ids": {
       "uberon": "UBERON:0001455"
     },
@@ -4534,8 +4816,10 @@ const registry = [
     "shortcode": ":right_cuboid:",
     "glyph_name": "anatomy_right_cuboid",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_cuboid.svg",
     "color_svg": "glyphs/color/right_cuboid.svg",
+    "small_svg": "glyphs/small/right_cuboid.svg",
     "external_ids": {
       "uberon": "UBERON:0001455"
     },
@@ -4566,8 +4850,10 @@ const registry = [
     "shortcode": ":left_medial_cuneiform:",
     "glyph_name": "anatomy_left_medial_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_medial_cuneiform.svg",
     "color_svg": "glyphs/color/left_medial_cuneiform.svg",
+    "small_svg": "glyphs/small/left_medial_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001452"
     },
@@ -4598,8 +4884,10 @@ const registry = [
     "shortcode": ":right_medial_cuneiform:",
     "glyph_name": "anatomy_right_medial_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_medial_cuneiform.svg",
     "color_svg": "glyphs/color/right_medial_cuneiform.svg",
+    "small_svg": "glyphs/small/right_medial_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001452"
     },
@@ -4630,8 +4918,10 @@ const registry = [
     "shortcode": ":left_intermediate_cuneiform:",
     "glyph_name": "anatomy_left_intermediate_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_intermediate_cuneiform.svg",
     "color_svg": "glyphs/color/left_intermediate_cuneiform.svg",
+    "small_svg": "glyphs/small/left_intermediate_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001453"
     },
@@ -4662,8 +4952,10 @@ const registry = [
     "shortcode": ":right_intermediate_cuneiform:",
     "glyph_name": "anatomy_right_intermediate_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_intermediate_cuneiform.svg",
     "color_svg": "glyphs/color/right_intermediate_cuneiform.svg",
+    "small_svg": "glyphs/small/right_intermediate_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001453"
     },
@@ -4694,8 +4986,10 @@ const registry = [
     "shortcode": ":left_lateral_cuneiform:",
     "glyph_name": "anatomy_left_lateral_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_lateral_cuneiform.svg",
     "color_svg": "glyphs/color/left_lateral_cuneiform.svg",
+    "small_svg": "glyphs/small/left_lateral_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001454"
     },
@@ -4726,8 +5020,10 @@ const registry = [
     "shortcode": ":right_lateral_cuneiform:",
     "glyph_name": "anatomy_right_lateral_cuneiform",
     "glyph_base": "tarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_lateral_cuneiform.svg",
     "color_svg": "glyphs/color/right_lateral_cuneiform.svg",
+    "small_svg": "glyphs/small/right_lateral_cuneiform.svg",
     "external_ids": {
       "uberon": "UBERON:0001454"
     },
@@ -4758,8 +5054,10 @@ const registry = [
     "shortcode": ":left_metatarsal_1:",
     "glyph_name": "anatomy_left_metatarsal_1",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_metatarsal_1.svg",
     "color_svg": "glyphs/color/left_metatarsal_1.svg",
+    "small_svg": "glyphs/small/left_metatarsal_1.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4790,8 +5088,10 @@ const registry = [
     "shortcode": ":right_metatarsal_1:",
     "glyph_name": "anatomy_right_metatarsal_1",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_metatarsal_1.svg",
     "color_svg": "glyphs/color/right_metatarsal_1.svg",
+    "small_svg": "glyphs/small/right_metatarsal_1.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4822,8 +5122,10 @@ const registry = [
     "shortcode": ":left_metatarsal_2:",
     "glyph_name": "anatomy_left_metatarsal_2",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_metatarsal_2.svg",
     "color_svg": "glyphs/color/left_metatarsal_2.svg",
+    "small_svg": "glyphs/small/left_metatarsal_2.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4854,8 +5156,10 @@ const registry = [
     "shortcode": ":right_metatarsal_2:",
     "glyph_name": "anatomy_right_metatarsal_2",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_metatarsal_2.svg",
     "color_svg": "glyphs/color/right_metatarsal_2.svg",
+    "small_svg": "glyphs/small/right_metatarsal_2.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4886,8 +5190,10 @@ const registry = [
     "shortcode": ":left_metatarsal_3:",
     "glyph_name": "anatomy_left_metatarsal_3",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_metatarsal_3.svg",
     "color_svg": "glyphs/color/left_metatarsal_3.svg",
+    "small_svg": "glyphs/small/left_metatarsal_3.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4918,8 +5224,10 @@ const registry = [
     "shortcode": ":right_metatarsal_3:",
     "glyph_name": "anatomy_right_metatarsal_3",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_metatarsal_3.svg",
     "color_svg": "glyphs/color/right_metatarsal_3.svg",
+    "small_svg": "glyphs/small/right_metatarsal_3.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4950,8 +5258,10 @@ const registry = [
     "shortcode": ":left_metatarsal_4:",
     "glyph_name": "anatomy_left_metatarsal_4",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_metatarsal_4.svg",
     "color_svg": "glyphs/color/left_metatarsal_4.svg",
+    "small_svg": "glyphs/small/left_metatarsal_4.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -4982,8 +5292,10 @@ const registry = [
     "shortcode": ":right_metatarsal_4:",
     "glyph_name": "anatomy_right_metatarsal_4",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_metatarsal_4.svg",
     "color_svg": "glyphs/color/right_metatarsal_4.svg",
+    "small_svg": "glyphs/small/right_metatarsal_4.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -5014,8 +5326,10 @@ const registry = [
     "shortcode": ":left_metatarsal_5:",
     "glyph_name": "anatomy_left_metatarsal_5",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_metatarsal_5.svg",
     "color_svg": "glyphs/color/left_metatarsal_5.svg",
+    "small_svg": "glyphs/small/left_metatarsal_5.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -5046,8 +5360,10 @@ const registry = [
     "shortcode": ":right_metatarsal_5:",
     "glyph_name": "anatomy_right_metatarsal_5",
     "glyph_base": "metatarsus",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_metatarsal_5.svg",
     "color_svg": "glyphs/color/right_metatarsal_5.svg",
+    "small_svg": "glyphs/small/right_metatarsal_5.svg",
     "external_ids": {
       "uberon": "UBERON:0001448"
     },
@@ -5078,8 +5394,10 @@ const registry = [
     "shortcode": ":left_great_toe_proximal_phalanx:",
     "glyph_name": "anatomy_left_great_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_great_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_great_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_great_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5110,8 +5428,10 @@ const registry = [
     "shortcode": ":left_great_toe_distal_phalanx:",
     "glyph_name": "anatomy_left_great_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_great_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_great_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_great_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5142,8 +5462,10 @@ const registry = [
     "shortcode": ":right_great_toe_proximal_phalanx:",
     "glyph_name": "anatomy_right_great_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_great_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_great_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_great_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5174,8 +5496,10 @@ const registry = [
     "shortcode": ":right_great_toe_distal_phalanx:",
     "glyph_name": "anatomy_right_great_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_great_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_great_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_great_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5206,8 +5530,10 @@ const registry = [
     "shortcode": ":left_second_toe_proximal_phalanx:",
     "glyph_name": "anatomy_left_second_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_second_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_second_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_second_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5238,8 +5564,10 @@ const registry = [
     "shortcode": ":left_second_toe_middle_phalanx:",
     "glyph_name": "anatomy_left_second_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_second_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_second_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_second_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5270,8 +5598,10 @@ const registry = [
     "shortcode": ":left_second_toe_distal_phalanx:",
     "glyph_name": "anatomy_left_second_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_second_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_second_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_second_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5302,8 +5632,10 @@ const registry = [
     "shortcode": ":right_second_toe_proximal_phalanx:",
     "glyph_name": "anatomy_right_second_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_second_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_second_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_second_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5334,8 +5666,10 @@ const registry = [
     "shortcode": ":right_second_toe_middle_phalanx:",
     "glyph_name": "anatomy_right_second_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_second_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_second_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_second_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5366,8 +5700,10 @@ const registry = [
     "shortcode": ":right_second_toe_distal_phalanx:",
     "glyph_name": "anatomy_right_second_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_second_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_second_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_second_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5398,8 +5734,10 @@ const registry = [
     "shortcode": ":left_third_toe_proximal_phalanx:",
     "glyph_name": "anatomy_left_third_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_third_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_third_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_third_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5430,8 +5768,10 @@ const registry = [
     "shortcode": ":left_third_toe_middle_phalanx:",
     "glyph_name": "anatomy_left_third_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_third_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_third_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_third_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5462,8 +5802,10 @@ const registry = [
     "shortcode": ":left_third_toe_distal_phalanx:",
     "glyph_name": "anatomy_left_third_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_third_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_third_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_third_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5494,8 +5836,10 @@ const registry = [
     "shortcode": ":right_third_toe_proximal_phalanx:",
     "glyph_name": "anatomy_right_third_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_third_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_third_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_third_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5526,8 +5870,10 @@ const registry = [
     "shortcode": ":right_third_toe_middle_phalanx:",
     "glyph_name": "anatomy_right_third_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_third_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_third_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_third_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5558,8 +5904,10 @@ const registry = [
     "shortcode": ":right_third_toe_distal_phalanx:",
     "glyph_name": "anatomy_right_third_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_third_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_third_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_third_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5590,8 +5938,10 @@ const registry = [
     "shortcode": ":left_fourth_toe_proximal_phalanx:",
     "glyph_name": "anatomy_left_fourth_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fourth_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_fourth_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_fourth_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5622,8 +5972,10 @@ const registry = [
     "shortcode": ":left_fourth_toe_middle_phalanx:",
     "glyph_name": "anatomy_left_fourth_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fourth_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_fourth_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_fourth_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5654,8 +6006,10 @@ const registry = [
     "shortcode": ":left_fourth_toe_distal_phalanx:",
     "glyph_name": "anatomy_left_fourth_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fourth_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_fourth_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_fourth_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5686,8 +6040,10 @@ const registry = [
     "shortcode": ":right_fourth_toe_proximal_phalanx:",
     "glyph_name": "anatomy_right_fourth_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fourth_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_fourth_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_fourth_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5718,8 +6074,10 @@ const registry = [
     "shortcode": ":right_fourth_toe_middle_phalanx:",
     "glyph_name": "anatomy_right_fourth_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fourth_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_fourth_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_fourth_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5750,8 +6108,10 @@ const registry = [
     "shortcode": ":right_fourth_toe_distal_phalanx:",
     "glyph_name": "anatomy_right_fourth_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fourth_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_fourth_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_fourth_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5782,8 +6142,10 @@ const registry = [
     "shortcode": ":left_fifth_toe_proximal_phalanx:",
     "glyph_name": "anatomy_left_fifth_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fifth_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/left_fifth_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/left_fifth_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5814,8 +6176,10 @@ const registry = [
     "shortcode": ":left_fifth_toe_middle_phalanx:",
     "glyph_name": "anatomy_left_fifth_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fifth_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/left_fifth_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/left_fifth_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5846,8 +6210,10 @@ const registry = [
     "shortcode": ":left_fifth_toe_distal_phalanx:",
     "glyph_name": "anatomy_left_fifth_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/left_fifth_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/left_fifth_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/left_fifth_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5878,8 +6244,10 @@ const registry = [
     "shortcode": ":right_fifth_toe_proximal_phalanx:",
     "glyph_name": "anatomy_right_fifth_toe_proximal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fifth_toe_proximal_phalanx.svg",
     "color_svg": "glyphs/color/right_fifth_toe_proximal_phalanx.svg",
+    "small_svg": "glyphs/small/right_fifth_toe_proximal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5910,8 +6278,10 @@ const registry = [
     "shortcode": ":right_fifth_toe_middle_phalanx:",
     "glyph_name": "anatomy_right_fifth_toe_middle_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fifth_toe_middle_phalanx.svg",
     "color_svg": "glyphs/color/right_fifth_toe_middle_phalanx.svg",
+    "small_svg": "glyphs/small/right_fifth_toe_middle_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5942,8 +6312,10 @@ const registry = [
     "shortcode": ":right_fifth_toe_distal_phalanx:",
     "glyph_name": "anatomy_right_fifth_toe_distal_phalanx",
     "glyph_base": "foot_phalanx",
+    "region": "lower-limb",
     "svg": "glyphs/mono/right_fifth_toe_distal_phalanx.svg",
     "color_svg": "glyphs/color/right_fifth_toe_distal_phalanx.svg",
+    "small_svg": "glyphs/small/right_fifth_toe_distal_phalanx.svg",
     "external_ids": {
       "uberon": "UBERON:0001449"
     },
@@ -5974,8 +6346,10 @@ const registry = [
     "shortcode": ":brain:",
     "glyph_name": "anatomy_brain",
     "glyph_base": "brain",
+    "region": "organs",
     "svg": "glyphs/mono/brain.svg",
     "color_svg": "glyphs/color/brain.svg",
+    "small_svg": "glyphs/small/brain.svg",
     "external_ids": {
       "uberon": "UBERON:0000955"
     },
@@ -6005,8 +6379,10 @@ const registry = [
     "shortcode": ":heart:",
     "glyph_name": "anatomy_heart",
     "glyph_base": "heart",
+    "region": "organs",
     "svg": "glyphs/mono/heart.svg",
     "color_svg": "glyphs/color/heart.svg",
+    "small_svg": "glyphs/small/heart.svg",
     "external_ids": {
       "uberon": "UBERON:0000948"
     },
@@ -6036,8 +6412,10 @@ const registry = [
     "shortcode": ":left_lung:",
     "glyph_name": "anatomy_left_lung",
     "glyph_base": "left_lung",
+    "region": "organs",
     "svg": "glyphs/mono/left_lung.svg",
     "color_svg": "glyphs/color/left_lung.svg",
+    "small_svg": "glyphs/small/left_lung.svg",
     "external_ids": {
       "uberon": "UBERON:0002048"
     },
@@ -6067,8 +6445,10 @@ const registry = [
     "shortcode": ":right_lung:",
     "glyph_name": "anatomy_right_lung",
     "glyph_base": "right_lung",
+    "region": "organs",
     "svg": "glyphs/mono/right_lung.svg",
     "color_svg": "glyphs/color/right_lung.svg",
+    "small_svg": "glyphs/small/right_lung.svg",
     "external_ids": {
       "uberon": "UBERON:0002048"
     },
@@ -6098,8 +6478,10 @@ const registry = [
     "shortcode": ":liver:",
     "glyph_name": "anatomy_liver",
     "glyph_base": "liver",
+    "region": "organs",
     "svg": "glyphs/mono/liver.svg",
     "color_svg": "glyphs/color/liver.svg",
+    "small_svg": "glyphs/small/liver.svg",
     "external_ids": {
       "uberon": "UBERON:0002107"
     },
@@ -6129,8 +6511,10 @@ const registry = [
     "shortcode": ":gallbladder:",
     "glyph_name": "anatomy_gallbladder",
     "glyph_base": "gallbladder",
+    "region": "organs",
     "svg": "glyphs/mono/gallbladder.svg",
     "color_svg": "glyphs/color/gallbladder.svg",
+    "small_svg": "glyphs/small/gallbladder.svg",
     "external_ids": {
       "uberon": "UBERON:0002110"
     },
@@ -6160,8 +6544,10 @@ const registry = [
     "shortcode": ":pancreas:",
     "glyph_name": "anatomy_pancreas",
     "glyph_base": "pancreas",
+    "region": "organs",
     "svg": "glyphs/mono/pancreas.svg",
     "color_svg": "glyphs/color/pancreas.svg",
+    "small_svg": "glyphs/small/pancreas.svg",
     "external_ids": {
       "uberon": "UBERON:0001264"
     },
@@ -6191,8 +6577,10 @@ const registry = [
     "shortcode": ":spleen:",
     "glyph_name": "anatomy_spleen",
     "glyph_base": "spleen",
+    "region": "organs",
     "svg": "glyphs/mono/spleen.svg",
     "color_svg": "glyphs/color/spleen.svg",
+    "small_svg": "glyphs/small/spleen.svg",
     "external_ids": {
       "uberon": "UBERON:0002106"
     },
@@ -6222,8 +6610,10 @@ const registry = [
     "shortcode": ":stomach:",
     "glyph_name": "anatomy_stomach",
     "glyph_base": "stomach",
+    "region": "organs",
     "svg": "glyphs/mono/stomach.svg",
     "color_svg": "glyphs/color/stomach.svg",
+    "small_svg": "glyphs/small/stomach.svg",
     "external_ids": {
       "uberon": "UBERON:0000945"
     },
@@ -6253,8 +6643,10 @@ const registry = [
     "shortcode": ":small_intestine:",
     "glyph_name": "anatomy_small_intestine",
     "glyph_base": "small_intestine",
+    "region": "organs",
     "svg": "glyphs/mono/small_intestine.svg",
     "color_svg": "glyphs/color/small_intestine.svg",
+    "small_svg": "glyphs/small/small_intestine.svg",
     "external_ids": {
       "uberon": "UBERON:0002108"
     },
@@ -6285,8 +6677,10 @@ const registry = [
     "shortcode": ":large_intestine:",
     "glyph_name": "anatomy_large_intestine",
     "glyph_base": "large_intestine",
+    "region": "organs",
     "svg": "glyphs/mono/large_intestine.svg",
     "color_svg": "glyphs/color/large_intestine.svg",
+    "small_svg": "glyphs/small/large_intestine.svg",
     "external_ids": {
       "uberon": "UBERON:0000059"
     },
@@ -6316,8 +6710,10 @@ const registry = [
     "shortcode": ":left_kidney:",
     "glyph_name": "anatomy_left_kidney",
     "glyph_base": "left_kidney",
+    "region": "organs",
     "svg": "glyphs/mono/left_kidney.svg",
     "color_svg": "glyphs/color/left_kidney.svg",
+    "small_svg": "glyphs/small/left_kidney.svg",
     "external_ids": {
       "uberon": "UBERON:0002113"
     },
@@ -6347,8 +6743,10 @@ const registry = [
     "shortcode": ":right_kidney:",
     "glyph_name": "anatomy_right_kidney",
     "glyph_base": "right_kidney",
+    "region": "organs",
     "svg": "glyphs/mono/right_kidney.svg",
     "color_svg": "glyphs/color/right_kidney.svg",
+    "small_svg": "glyphs/small/right_kidney.svg",
     "external_ids": {
       "uberon": "UBERON:0002113"
     },
@@ -6378,8 +6776,10 @@ const registry = [
     "shortcode": ":urinary_bladder:",
     "glyph_name": "anatomy_urinary_bladder",
     "glyph_base": "urinary_bladder",
+    "region": "organs",
     "svg": "glyphs/mono/urinary_bladder.svg",
     "color_svg": "glyphs/color/urinary_bladder.svg",
+    "small_svg": "glyphs/small/urinary_bladder.svg",
     "external_ids": {
       "uberon": "UBERON:0001255"
     },
@@ -6409,8 +6809,10 @@ const registry = [
     "shortcode": ":thyroid:",
     "glyph_name": "anatomy_thyroid",
     "glyph_base": "thyroid",
+    "region": "organs",
     "svg": "glyphs/mono/thyroid.svg",
     "color_svg": "glyphs/color/thyroid.svg",
+    "small_svg": "glyphs/small/thyroid.svg",
     "external_ids": {
       "uberon": "UBERON:0002046"
     },
@@ -6440,8 +6842,10 @@ const registry = [
     "shortcode": ":esophagus:",
     "glyph_name": "anatomy_esophagus",
     "glyph_base": "esophagus",
+    "region": "organs",
     "svg": "glyphs/mono/esophagus.svg",
     "color_svg": "glyphs/color/esophagus.svg",
+    "small_svg": "glyphs/small/esophagus.svg",
     "external_ids": {
       "uberon": "UBERON:0001043"
     },
@@ -6471,8 +6875,10 @@ const registry = [
     "shortcode": ":trachea:",
     "glyph_name": "anatomy_trachea",
     "glyph_base": "trachea",
+    "region": "organs",
     "svg": "glyphs/mono/trachea.svg",
     "color_svg": "glyphs/color/trachea.svg",
+    "small_svg": "glyphs/small/trachea.svg",
     "external_ids": {
       "uberon": "UBERON:0003126"
     },
@@ -6502,8 +6908,10 @@ const registry = [
     "shortcode": ":skin:",
     "glyph_name": "anatomy_skin",
     "glyph_base": "skin",
+    "region": "organs",
     "svg": "glyphs/mono/skin.svg",
     "color_svg": "glyphs/color/skin.svg",
+    "small_svg": "glyphs/small/skin.svg",
     "external_ids": {
       "uberon": "UBERON:0002097"
     },
@@ -6613,5 +7021,7 @@ const byShortcode = new Map(registry.map((item) => [item.shortcode, item]));
 function get(id) { return byId.get(id) || null; }
 function resolveShortcode(shortcode) { return byShortcode.get(shortcode) || null; }
 function unicodeFor(id) { const item = get(id); return item ? item.char : null; }
+function escapeHTML(text) { return String(text).replace(/[&<>"]/g, (mark) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[mark])); }
+function toHTML(text, className = 'bones') { return String(text).split(/(:[a-z0-9_]+:)/g).map((part) => { const item = resolveShortcode(part); return item ? `<span class="${escapeHTML(className)}" role="img" aria-label="${escapeHTML(item.accessible_label)}">${part}</span>` : escapeHTML(part); }).join(''); }
 function search(query) { const needle = String(query || '').toLowerCase(); return registry.filter((item) => [item.id, item.label, item.shortcode, ...item.aliases, ...Object.values(item.external_ids || {})].some((value) => String(value).toLowerCase().includes(needle))); }
-module.exports = { registry, groups, get, resolveShortcode, unicodeFor, search };
+module.exports = { registry, groups, get, resolveShortcode, unicodeFor, search, toHTML };

@@ -1,9 +1,38 @@
 {
-  "name": "bones-otf",
-  "version": "0.1.0",
-  "description": "Semantic metadata and shortcode helpers for BONES.OTF",
-  "main": "index.js",
-  "types": "index.d.ts",
-  "license": "MIT",
-  "sideEffects": false
+ "name": "bones-otf",
+ "version": "0.1.0",
+ "description": "Names, characters and shortcodes of the BONES.OTF anatomy font",
+ "keywords": [
+  "anatomy",
+  "bones",
+  "font",
+  "icons",
+  "uberon"
+ ],
+ "license": "MIT",
+ "homepage": "https://luckymonkey.github.io/bones.otf/",
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/LuckyMonkey/bones.otf.git",
+  "directory": "packages/js"
+ },
+ "main": "index.js",
+ "module": "index.mjs",
+ "types": "index.d.ts",
+ "exports": {
+  ".": {
+   "types": "./index.d.ts",
+   "import": "./index.mjs",
+   "require": "./index.js"
+  },
+  "./package.json": "./package.json"
+ },
+ "files": [
+  "index.js",
+  "index.mjs",
+  "index.d.ts",
+  "README.md",
+  "LICENSE"
+ ],
+ "sideEffects": false
 }
