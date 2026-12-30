@@ -23,7 +23,7 @@ These were found by looking at the drawings. They have not been guessed at or co
 | Trachea | Includes the larynx. |
 | Skin | The section cannot be recognised. |
 | Tibia | The crop cuts one side off along a straight line and keeps a stray mark above the bone. It needs a new trace. |
-| Ribs on the demo page | Both halves of the rib cage curve towards the spine. Which side does each figure show? |
+| Ribs on the demo page | Each side is mirrored so that the head of the rib meets the spine (Gray 122 for ribs 2 to 10). Which side does each figure show? |
 | Small intestine, esophagus, bladder | Rough first traces. |
 | Frontal, parietal, temporal, sphenoid, palatine, maxilla | Hard to recognise in the view that was traced. The edges need checking. |
 | C3, ethmoid, lacrimal, patella, zygomatic, vomer, palatine, maxilla, temporal, frontal | Stray letters from the plate remain. |

@@ -46,53 +46,84 @@
     .stage-label.axial { top: 11%; left: 10px; }
     .stage-label.appendicular { top: 47%; right: 10px; }
     .skeleton-part { position: absolute; z-index: 1; display: block; margin: 0; }
-    .skeleton-part img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: .92; filter: brightness(0) invert(1) drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #e7f5ff8c); mix-blend-mode: screen; }
-    .skeleton-part.mirror img { transform: scaleX(-1); }
-    .part-rib { z-index: 0; width: 28%; height: 6.5%; opacity: .5; }
-    .rib-left { left: 22%; transform: rotate(-2deg); }
-    .rib-right { left: 50%; transform: rotate(2deg); }
-    .rib-1 { top: 20%; } .rib-2 { top: 22%; } .rib-3 { top: 24%; } .rib-4 { top: 26%; }
-    .rib-5 { top: 28%; } .rib-6 { top: 30%; } .rib-7 { top: 32%; } .rib-8 { top: 34%; }
-    .rib-9 { top: 36%; } .rib-10 { top: 38%; } .rib-11 { top: 40%; } .rib-12 { top: 42%; }
-    .spine-level { left: 44%; width: 12%; height: 4.5%; opacity: .84; }
-    .spine-c1 { top: 14%; } .spine-c2 { top: 16%; } .spine-c3 { top: 18%; } .spine-c4 { top: 20%; }
-    .spine-c5 { top: 22%; } .spine-c6 { top: 24%; } .spine-c7 { top: 26%; }
-    .spine-t1 { top: 28%; } .spine-t2 { top: 30%; } .spine-t3 { top: 32%; } .spine-t4 { top: 34%; }
-    .spine-t5 { top: 36%; } .spine-t6 { top: 38%; } .spine-t7 { top: 40%; } .spine-t8 { top: 42%; }
-    .spine-t9 { top: 44%; } .spine-t10 { top: 46%; } .spine-t11 { top: 48%; } .spine-t12 { top: 50%; }
-    .spine-l1 { top: 52%; } .spine-l2 { top: 54%; } .spine-l3 { top: 56%; } .spine-l4 { top: 58%; } .spine-l5 { top: 60%; }
-    .part-sacrum { top: 57%; left: 41%; width: 18%; height: 10%; opacity: .82; }
-    .part-coccyx { top: 63%; left: 46%; width: 8%; height: 7%; opacity: .78; }
-    /* whole Gray plates (Fig. 220 hand, Fig. 268 foot), traced into glyphs/assembly/ */
-    .part-hand { z-index: 2; top: 59.5%; width: 22%; height: 17%; opacity: .82; }
-    .part-hand-left { left: 0; transform: rotate(10deg); } .part-hand-right { left: 78%; transform: rotate(-10deg); }
-    .part-foot { z-index: 2; top: 90.8%; width: 12%; height: 7.6%; opacity: .82; }
-    .part-foot-left { left: 29%; } .part-foot-right { left: 59%; }
-    .part-foot img { transform: rotate(180deg); } .part-foot.mirror img { transform: rotate(180deg) scaleX(-1); }
-    .part-mandible { top: 10%; left: 38%; width: 24%; height: 8%; z-index: 3; opacity: .78; }
-    .part-skull { top: 2%; left: 34%; width: 32%; height: 14%; }
-    .part-clavicle-left { top: 13%; left: 19%; width: 27%; height: 7%; transform: rotate(-5deg); }
-    .part-clavicle-right { top: 13%; left: 54%; width: 27%; height: 7%; transform: rotate(5deg); }
-    .part-scapula-left { top: 17%; left: 11%; width: 29%; height: 17%; transform: rotate(-8deg); }
-    .part-scapula-right { top: 17%; left: 60%; width: 29%; height: 17%; transform: rotate(8deg); }
-    .part-sternum { top: 15%; left: 38%; width: 24%; height: 19%; }
-    .part-humerus-left { top: 24%; left: 17%; width: 13%; height: 22%; transform: rotate(5deg); }
-    .part-humerus-right { top: 24%; left: 70%; width: 13%; height: 22%; transform: rotate(-5deg); }
-    .part-radius-left { top: 44%; left: 22%; width: 9%; height: 18%; transform: rotate(4deg); }
-    .part-radius-right { top: 44%; left: 69%; width: 9%; height: 18%; transform: rotate(-4deg); }
-    .part-ulna-left { top: 43%; left: 28%; width: 10%; height: 19%; transform: rotate(4deg); }
-    .part-ulna-right { top: 43%; left: 62%; width: 10%; height: 19%; transform: rotate(-4deg); }
-    .part-pelvis { top: 50%; left: 28%; width: 44%; height: 15.5%; }
-    .part-femur-left { top: 61%; left: 28%; width: 15%; height: 19%; transform: rotate(2deg); }
-    .part-femur-right { top: 61%; left: 57%; width: 15%; height: 19%; transform: rotate(-2deg); }
-    .part-patella-left { top: 77.5%; left: 31.3%; width: 9%; height: 4%; }
-    .part-patella-right { top: 77.5%; left: 59.7%; width: 9%; height: 4%; }
-    .part-tibia-left { top: 80%; left: 30.5%; width: 12%; height: 14.5%; transform: rotate(2deg); }
-    .part-tibia-right { top: 80%; left: 57.5%; width: 12%; height: 14.5%; transform: rotate(-2deg); }
-    .part-fibula-left { top: 80.5%; left: 27%; width: 8%; height: 14%; transform: rotate(2deg); }
-    .part-fibula-right { top: 80.5%; left: 65%; width: 8%; height: 14%; transform: rotate(-2deg); }
-    /* A long bone fills the height of its square drawing, so the drawing must be as wide as it is high. */
-    :is(.part-humerus-left, .part-humerus-right, .part-radius-left, .part-radius-right, .part-ulna-left, .part-ulna-right, .part-femur-left, .part-femur-right, .part-tibia-left, .part-tibia-right, .part-fibula-left, .part-fibula-right) img { position: absolute; left: 50%; width: auto; max-width: none; aspect-ratio: 1; translate: -50% 0; }
+    .skeleton-part img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #e7f5ff8c); mix-blend-mode: screen; }
+    /* Every bone is placed by the bounds of its ink, not by its square drawing: stage height 100, midline 50%.
+       Ribs 2-10 share Gray 122, drawn with the head at the left (right rib), so each side is mirrored to meet the spine. */
+    .skeleton-part img { transform: scaleX(var(--stretch, 1)); } .skeleton-part.mirror img { transform: scaleX(calc(-1 * var(--stretch, 1))); }
+    .skeleton-part.turn img { transform: rotate(180deg) scaleX(var(--stretch, 1)); } .skeleton-part.turn.mirror img { transform: rotate(180deg) scaleX(calc(-1 * var(--stretch, 1))); }
+    .part-skull { left: 39.34%; top: 1.58%; width: 23.12%; height: 15.49%; opacity: 0.92; z-index: 1; }
+    .part-rib.rib-left.rib-1 { left: 39.85%; top: 21.5%; width: 9.25%; height: 6.2%; opacity: 0.62; z-index: 0; --stretch: 0.85; }
+    .part-rib.rib-right.rib-1 { left: 50.9%; top: 21.5%; width: 9.25%; height: 6.2%; opacity: 0.62; z-index: 0; --stretch: 0.85; }
+    .part-rib.rib-left.rib-2 { left: 36.26%; top: 23.65%; width: 12.58%; height: 8.43%; opacity: 0.62; z-index: 0; --stretch: 1.83; }
+    .part-rib.rib-right.rib-2 { left: 51.16%; top: 23.65%; width: 12.58%; height: 8.43%; opacity: 0.62; z-index: 0; --stretch: 1.83; }
+    .part-rib.rib-left.rib-3 { left: 33.88%; top: 24.92%; width: 14.96%; height: 10.03%; opacity: 0.62; z-index: 0; --stretch: 1.88; }
+    .part-rib.rib-right.rib-3 { left: 51.16%; top: 24.92%; width: 14.96%; height: 10.03%; opacity: 0.62; z-index: 0; --stretch: 1.88; }
+    .part-rib.rib-left.rib-4 { left: 32.28%; top: 26.21%; width: 16.66%; height: 11.17%; opacity: 0.62; z-index: 0; --stretch: 1.88; }
+    .part-rib.rib-right.rib-4 { left: 51.05%; top: 26.21%; width: 16.66%; height: 11.17%; opacity: 0.62; z-index: 0; --stretch: 1.88; }
+    .part-rib.rib-left.rib-5 { left: 31.25%; top: 27.53%; width: 17.69%; height: 11.85%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-right.rib-5 { left: 51.06%; top: 27.53%; width: 17.69%; height: 11.85%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-left.rib-6 { left: 30.61%; top: 28.86%; width: 18.37%; height: 12.3%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-right.rib-6 { left: 51.02%; top: 28.86%; width: 18.37%; height: 12.3%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-left.rib-7 { left: 30.29%; top: 30.21%; width: 18.71%; height: 12.53%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-right.rib-7 { left: 51%; top: 30.21%; width: 18.71%; height: 12.53%; opacity: 0.62; z-index: 0; --stretch: 1.9; }
+    .part-rib.rib-left.rib-8 { left: 30.71%; top: 31.6%; width: 18.03%; height: 12.08%; opacity: 0.62; z-index: 0; --stretch: 1.95; }
+    .part-rib.rib-right.rib-8 { left: 51.27%; top: 31.6%; width: 18.03%; height: 12.08%; opacity: 0.62; z-index: 0; --stretch: 1.95; }
+    .part-rib.rib-left.rib-9 { left: 31.69%; top: 33.01%; width: 16.66%; height: 11.17%; opacity: 0.62; z-index: 0; --stretch: 2.04; }
+    .part-rib.rib-right.rib-9 { left: 51.65%; top: 33.01%; width: 16.66%; height: 11.17%; opacity: 0.62; z-index: 0; --stretch: 2.04; }
+    .part-rib.rib-left.rib-10 { left: 18.56%; top: 24.65%; width: 44.21%; height: 29.62%; opacity: 0.62; z-index: 0; --stretch: 0.38; }
+    .part-rib.rib-right.rib-10 { left: 37.24%; top: 24.65%; width: 44.21%; height: 29.62%; opacity: 0.62; z-index: 0; --stretch: 0.38; }
+    .part-rib.rib-left.rib-11 { left: 33.92%; top: 32.42%; width: 16.96%; height: 11.36%; opacity: 0.62; z-index: 0; --stretch: 0.75; transform: rotate(-14deg); }
+    .part-rib.rib-right.rib-11 { left: 49.12%; top: 32.42%; width: 16.96%; height: 11.36%; opacity: 0.62; z-index: 0; --stretch: 0.75; transform: rotate(14deg); }
+    .part-rib.rib-left.rib-12 { left: 37.84%; top: 34.84%; width: 12.66%; height: 8.48%; opacity: 0.62; z-index: 0; --stretch: 0.67; transform: rotate(-18deg); }
+    .part-rib.rib-right.rib-12 { left: 49.5%; top: 34.84%; width: 12.66%; height: 8.48%; opacity: 0.62; z-index: 0; --stretch: 0.67; transform: rotate(18deg); }
+    .spine-level.spine-c1 { left: 47.55%; top: 14.61%; width: 4.91%; height: 3.29%; opacity: 0.84; z-index: 1; --stretch: 1.46; }
+    .spine-level.spine-c2 { left: 48.53%; top: 16.23%; width: 2.9%; height: 1.95%; opacity: 0.84; z-index: 1; --stretch: 2.37; }
+    .spine-level.spine-c3 { left: 48.32%; top: 17.02%; width: 3.36%; height: 2.25%; opacity: 0.84; z-index: 1; --stretch: 1.94; }
+    .spine-level.spine-c4 { left: 48.32%; top: 17.97%; width: 3.36%; height: 2.25%; opacity: 0.84; z-index: 1; --stretch: 2; }
+    .spine-level.spine-c5 { left: 48.32%; top: 18.92%; width: 3.36%; height: 2.25%; opacity: 0.84; z-index: 1; --stretch: 2.07; }
+    .spine-level.spine-c6 { left: 48.32%; top: 19.87%; width: 3.36%; height: 2.25%; opacity: 0.84; z-index: 1; --stretch: 2.13; }
+    .spine-level.spine-c7 { left: 48.51%; top: 20.95%; width: 2.98%; height: 2%; opacity: 0.84; z-index: 1; --stretch: 2.49; }
+    .spine-level.spine-t1 { left: 46.85%; top: 21.31%; width: 6.25%; height: 4.19%; opacity: 0.84; z-index: 1; --stretch: 1.25; }
+    .spine-level.spine-t2 { left: 47.96%; top: 23.39%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t3 { left: 47.96%; top: 24.75%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t4 { left: 47.96%; top: 26.11%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t5 { left: 47.96%; top: 27.47%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t6 { left: 47.96%; top: 28.83%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t7 { left: 47.96%; top: 30.19%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t8 { left: 47.96%; top: 31.55%; width: 4.09%; height: 2.74%; opacity: 0.84; z-index: 1; --stretch: 1.92; }
+    .spine-level.spine-t9 { left: 47.15%; top: 32.37%; width: 5.7%; height: 3.82%; opacity: 0.84; z-index: 1; --stretch: 1.37; }
+    .spine-level.spine-t10 { left: 46.02%; top: 32.97%; width: 7.96%; height: 5.33%; opacity: 0.84; z-index: 1; --stretch: 0.98; }
+    .spine-level.spine-t11 { left: 45.98%; top: 34.3%; width: 8.04%; height: 5.38%; opacity: 0.84; z-index: 1; --stretch: 0.97; }
+    .spine-level.spine-t12 { left: 46.39%; top: 35.95%; width: 7.19%; height: 4.82%; opacity: 0.84; z-index: 1; --stretch: 1.08; }
+    .spine-level.spine-l1 { left: 47.37%; top: 38.26%; width: 5.31%; height: 3.56%; opacity: 0.84; z-index: 1; --stretch: 1.84; }
+    .spine-level.spine-l2 { left: 47.37%; top: 40.01%; width: 5.31%; height: 3.56%; opacity: 0.84; z-index: 1; --stretch: 1.87; }
+    .spine-level.spine-l3 { left: 47.37%; top: 41.76%; width: 5.31%; height: 3.56%; opacity: 0.84; z-index: 1; --stretch: 1.91; }
+    .spine-level.spine-l4 { left: 47.37%; top: 43.51%; width: 5.31%; height: 3.56%; opacity: 0.84; z-index: 1; --stretch: 1.94; }
+    .spine-level.spine-l5 { left: 48.23%; top: 45.28%; width: 5.22%; height: 3.5%; opacity: 0.84; z-index: 1; --stretch: 2.35; }
+    .part-sternum { left: 39.68%; top: 23.58%; width: 20.61%; height: 13.81%; opacity: 0.8; z-index: 2; }
+    .part-clavicle-left { left: 30.39%; top: 17.02%; width: 17.72%; height: 11.87%; opacity: 0.92; z-index: 2; transform: rotate(8deg); }
+    .part-clavicle-right { left: 51.89%; top: 17.02%; width: 17.72%; height: 11.87%; opacity: 0.92; z-index: 2; transform: rotate(-8deg); }
+    .part-scapula-left { left: 21.78%; top: 21.89%; width: 22.99%; height: 15.41%; opacity: 0.6; z-index: 0; }
+    .part-scapula-right { left: 55.23%; top: 21.89%; width: 22.99%; height: 15.41%; opacity: 0.6; z-index: 0; }
+    .part-humerus-left { left: 9.72%; top: 22.32%; width: 32.18%; height: 21.56%; opacity: 0.92; z-index: 2; transform: rotate(3deg); }
+    .part-humerus-right { left: 58.1%; top: 22.32%; width: 32.18%; height: 21.56%; opacity: 0.92; z-index: 2; transform: rotate(-3deg); }
+    .part-radius-left { left: 8.81%; top: 41.4%; width: 25.06%; height: 16.79%; opacity: 0.92; z-index: 1; transform: rotate(4deg); }
+    .part-radius-right { left: 66.13%; top: 41.4%; width: 25.06%; height: 16.79%; opacity: 0.92; z-index: 1; transform: rotate(-4deg); }
+    .part-ulna-left { left: 11.29%; top: 40.56%; width: 26.07%; height: 17.47%; opacity: 0.92; z-index: 1; transform: rotate(3deg); }
+    .part-ulna-right { left: 62.64%; top: 40.56%; width: 26.07%; height: 17.47%; opacity: 0.92; z-index: 1; transform: rotate(-3deg); }
+    .part-pelvis { left: 35.51%; top: 43.05%; width: 29.01%; height: 19.43%; opacity: 0.92; z-index: 1; }
+    .part-hand-left { left: 8.03%; top: 56.15%; width: 21.26%; height: 14.24%; opacity: 0.92; z-index: 1; transform: rotate(4deg); }
+    .part-hand-right { left: 70.71%; top: 56.15%; width: 21.26%; height: 14.24%; opacity: 0.92; z-index: 1; transform: rotate(-4deg); }
+    .part-femur-left { left: 17.24%; top: 51.66%; width: 42.81%; height: 28.69%; opacity: 0.92; z-index: 2; transform: rotate(-3deg); }
+    .part-femur-right { left: 39.95%; top: 51.66%; width: 42.81%; height: 28.69%; opacity: 0.92; z-index: 2; transform: rotate(3deg); }
+    .part-patella-left { left: 37.47%; top: 76.21%; width: 4.47%; height: 3%; opacity: 0.75; z-index: 3; }
+    .part-patella-right { left: 58.06%; top: 76.21%; width: 4.47%; height: 3%; opacity: 0.75; z-index: 3; }
+    .part-tibia-left { left: 26.13%; top: 77.77%; width: 28%; height: 18.76%; opacity: 0.92; z-index: 1; }
+    .part-tibia-right { left: 45.87%; top: 77.77%; width: 28%; height: 18.76%; opacity: 0.92; z-index: 1; }
+    .part-fibula-left { left: 23.58%; top: 78.71%; width: 26.85%; height: 17.99%; opacity: 0.92; z-index: 1; }
+    .part-fibula-right { left: 49.57%; top: 78.71%; width: 26.85%; height: 17.99%; opacity: 0.92; z-index: 1; }
+    .part-foot-left { left: 35.51%; top: 94.3%; width: 7.47%; height: 5.01%; opacity: 0.92; z-index: 1; --stretch: 2.26; }
+    .part-foot-right { left: 57.02%; top: 94.3%; width: 7.47%; height: 5.01%; opacity: 0.92; z-index: 1; --stretch: 2.26; }
     .skeleton-index { padding: 6px 0 28px; }
     .skeleton-index-head { display: flex; justify-content: space-between; margin-bottom: 18px; color: var(--muted); font: 700 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
     .anatomy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -133,27 +164,26 @@
         <div class="skeleton-stage" role="img" aria-label="Representative human skeleton assembly made from BONES Gray's Anatomy bone glyphs">
           <span class="stage-label axial">AXIAL</span><span class="stage-label appendicular">APPENDICULAR</span>
           <figure class="skeleton-part part-skull"><img src="glyphs/mono/skull.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-mandible"><img src="glyphs/mono/mandible.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-rib rib-left rib-1"><img src="glyphs/mono/right_rib_1.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-rib rib-right rib-1"><img src="glyphs/mono/left_rib_1.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-2"><img src="glyphs/mono/right_rib_2.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-2"><img src="glyphs/mono/left_rib_2.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-3"><img src="glyphs/mono/right_rib_3.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-3"><img src="glyphs/mono/left_rib_3.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-4"><img src="glyphs/mono/right_rib_4.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-4"><img src="glyphs/mono/left_rib_4.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-5"><img src="glyphs/mono/right_rib_5.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-5"><img src="glyphs/mono/left_rib_5.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-6"><img src="glyphs/mono/right_rib_6.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-6"><img src="glyphs/mono/left_rib_6.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-7"><img src="glyphs/mono/right_rib_7.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-7"><img src="glyphs/mono/left_rib_7.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-8"><img src="glyphs/mono/right_rib_8.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-8"><img src="glyphs/mono/left_rib_8.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-9"><img src="glyphs/mono/right_rib_9.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-9"><img src="glyphs/mono/left_rib_9.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-left rib-10"><img src="glyphs/mono/right_rib_10.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-rib rib-right rib-10"><img src="glyphs/mono/left_rib_10.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-2 mirror"><img src="glyphs/mono/right_rib_2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-2 mirror"><img src="glyphs/mono/left_rib_2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-3 mirror"><img src="glyphs/mono/right_rib_3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-3 mirror"><img src="glyphs/mono/left_rib_3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-4 mirror"><img src="glyphs/mono/right_rib_4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-4 mirror"><img src="glyphs/mono/left_rib_4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-5 mirror"><img src="glyphs/mono/right_rib_5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-5 mirror"><img src="glyphs/mono/left_rib_5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-6 mirror"><img src="glyphs/mono/right_rib_6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-6 mirror"><img src="glyphs/mono/left_rib_6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-7 mirror"><img src="glyphs/mono/right_rib_7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-7 mirror"><img src="glyphs/mono/left_rib_7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-8 mirror"><img src="glyphs/mono/right_rib_8.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-8 mirror"><img src="glyphs/mono/left_rib_8.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-9 mirror"><img src="glyphs/mono/right_rib_9.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-9 mirror"><img src="glyphs/mono/left_rib_9.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-10 mirror"><img src="glyphs/mono/right_rib_10.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-10 mirror"><img src="glyphs/mono/left_rib_10.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-rib rib-left rib-11"><img src="glyphs/mono/right_rib_11.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-rib rib-right rib-11"><img src="glyphs/mono/left_rib_11.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-rib rib-left rib-12"><img src="glyphs/mono/right_rib_12.svg" alt="" loading="lazy"></figure>
@@ -182,32 +212,30 @@
           <figure class="skeleton-part spine-level spine-l3"><img src="glyphs/mono/l3.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part spine-level spine-l4"><img src="glyphs/mono/l4.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part spine-level spine-l5"><img src="glyphs/mono/l5.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-sacrum"><img src="glyphs/mono/sacrum.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-coccyx"><img src="glyphs/mono/coccyx.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-sternum"><img src="glyphs/mono/sternum.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-clavicle-left"><img src="glyphs/mono/clavicle.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-clavicle-right mirror"><img src="glyphs/mono/clavicle.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-scapula-left"><img src="glyphs/mono/scapula.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-scapula-right mirror"><img src="glyphs/mono/scapula.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-sternum"><img src="glyphs/mono/sternum.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-humerus-left mirror"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-humerus-right"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-humerus-left"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-humerus-right mirror"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-radius-left"><img src="glyphs/mono/radius.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-radius-right mirror"><img src="glyphs/mono/radius.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-ulna-left"><img src="glyphs/mono/ulna.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-ulna-right mirror"><img src="glyphs/mono/ulna.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-pelvis"><img src="glyphs/mono/pelvis.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-hand-left"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-hand-right mirror"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-femur-left mirror"><img src="glyphs/mono/femur.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-femur-right"><img src="glyphs/mono/femur.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-patella-left"><img src="glyphs/mono/patella.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-patella-right"><img src="glyphs/mono/patella.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-tibia-left"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-tibia-right mirror"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-patella-right mirror"><img src="glyphs/mono/patella.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-tibia-left mirror"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-tibia-right"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-fibula-left"><img src="glyphs/mono/fibula.svg" alt="" loading="lazy"></figure>
           <figure class="skeleton-part part-fibula-right mirror"><img src="glyphs/mono/fibula.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-hand part-hand-left"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-hand part-hand-right mirror"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-foot part-foot-left"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
-          <figure class="skeleton-part part-foot part-foot-right mirror"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-foot-left turn"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-foot-right turn mirror"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
         </div>
         <aside class="skeleton-index" aria-label="Objects used in the assembly">
           <div class="skeleton-index-head"><span>Object index</span><span>Gray / SVG</span></div>
@@ -229,7 +257,7 @@
           </div>
         </aside>
       </div>
-      <p class="skeleton-caption">A visual assembly, not a new canonical object: the rib cage, vertebral levels, sacrum, hands, and feet now sit on their anatomical anchors while every part remains independently addressable in the registry.</p>
+      <p class="skeleton-caption">A visual assembly, not a new canonical object: the rib cage, vertebral levels, pelvis, hands, and feet sit on their anatomical anchors while every part remains independently addressable in the registry.</p>
     </section>
 
     <section class="panel" aria-labelledby="rendering-title">

@@ -37,6 +37,9 @@ Not a release yet. Every ID, character and shortcode that the public site has se
 - The PostScript name of the color font contained a space, and the fonts had no unique ID, licence text or address.
 - The `.otf` letters all had the width of a full symbol.
 - The heart is U+E012; the guide said U+E010. The catalog's link to the demo led to a missing page.
+- The ribs on the demo skeleton curved away from the spine and stood apart from it, and the bones did not meet. Every
+  bone is now placed by the bounds of its ink, so the 24 ribs join the spine and the arms and legs join at the joints.
+  The separate mandible, sacrum and coccyx are gone from the picture: the skull and pelvis drawings already hold them.
 - Arm and leg bones on the demo skeleton were far too short. The heads of the femur and humerus pointed outwards, the fibula was on the inner side of
   the tibia, and the shortcode sample was not shaped.
 - `font/OFL.txt` was a summary. It is now the licence.
