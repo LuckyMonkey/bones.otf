@@ -22,15 +22,28 @@ Run it with OpenCV, Tesseract and potracer: `~/.venvs/trace/bin/python scripts/t
 The engraving is kept as engraving - every hatch line is an outline - so a glyph holds hundreds to thousands of
 contours; that is the point (the font is a vector source for graphics pipelines, not a set of icons).
 
+### Bones cut out by hand
+
+Where the automatic mask kept a neighbour or a leader line, `figures.yaml` gives the bone's edge as a `region`: a
+polygon drawn on the scan, or the yellow bone in Commons' highlighted copy of the plate. Only ink inside it is traced.
+This covers the finger and toe bones, T1, T9 to T12, the coccyx, scapula, arm bones, hyoid, sternum and some hand and
+foot bones. The region decides what is left out. With `outline`, its edge is also drawn, where the plate marks
+the edge only with a red attachment line.
+
+### Small drawings
+
+`scripts/derive_masters.py small` makes `glyphs/small/` from the traced drawings: the outline of the object as a heavy
+line, and its darkest areas as solid shapes. For eight organs whose traced edge is broken, the outline was drawn by
+hand along the edge visible on the plate.
+
 ## The 0.1 plate traces
 
-The representative bone and organ set uses a visual language based on the public-domain
+The organ and tissue set uses a visual language based on the public-domain
 1918 U.S. 20th edition of *Gray's Anatomy of the Human Body*. The scans are from
 Wikimedia Commons and are retained as provenance references in
 `sources/gray-plates/raw/`. The exact file page for each source, edition, and
 license note is in `sources/gray-plates.yaml`. The current source set covers
-186 bone objects across 48 source-derived glyph bases and the existing
-organ/tissue vertical slice, including
+the organs and tissues:
 brain, heart, lungs, liver, gallbladder, pancreas, spleen, stomach, intestines,
 kidneys, bladder, thyroid, esophagus, trachea, and skin.
 
@@ -42,15 +55,10 @@ public-domain plate scan
         ↓ grayscale threshold + red-accent separation
         ↓ contour cleanup
         ↓ deterministic SVG paths
-        ↓ BONES mono / COLRv1 font glyphs
+        ↓ BONES line and color glyphs
 ```
 
-Run the optional trace step with a Python environment containing OpenCV:
-
-```sh
-make trace
-make build
-```
+These organ traces are kept as they are. `make trace` redraws the bones and the small drawings, not the organs.
 
 The generated `glyphs/gray-trace/*.svg` files are the committed vector masters
 used by normal builds. Crops are intentionally separate for semantically

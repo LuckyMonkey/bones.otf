@@ -1,67 +1,63 @@
-# Using BONES.OTF 🦴
+# Using BONES.OTF
 
-BONES has two interfaces: readable semantic text and direct Unicode-compatible
-Private Use Area characters. The semantic form is the portable default:
+## Shortcodes and characters
 
-```text
-🦴 Fracture of the :left_femur:.
-🫀 The :heart: is a canonical anatomy object.
-🧠 Search for :brain:, :pancreas:, or :left_kidney:.
-```
+A shortcode is the safe choice: `:left_femur:` stays readable without the font. A character is one private code point,
+such as U+E00B. It takes less room, but means nothing without the font or a label.
 
-Without the font, those colon-delimited names remain readable. With the font,
-the `liga` feature shapes them into anatomical glyphs. The familiar emoji above
-are ordinary standardized Unicode examples; BONES symbols are emoji-like font
-renderings and are not official Unicode emoji. 🎨
+Shortcodes are lower case with both colons. `:Femur:`, `: femur:` and `:femur` stay text.
 
-## Webfont
+## On a web page
+
+Copy `dist/` next to your page and link `dist/bones.css`. Use the small drawing up to about 40 px, and the engraving
+above that.
 
 ```html
 <link rel="stylesheet" href="dist/bones.css">
 
-<p class="bones" aria-label="Fracture of the left femur">
-  Fracture of the :left_femur:.
-</p>
+<span class="bones-small" role="img" aria-label="Heart">:heart:</span>
+<span class="bones-emoji" role="img" aria-label="Heart" style="font-size: 200px">&#xE012;</span>
 ```
 
-For a direct character, resolve the canonical object first and keep the label:
+The line fonts take the color of the text. The color font keeps its own dark ink, so put it on a light surface.
+
+`dist/bones-regions.css` splits the large drawings by body region. It works with characters only: the letters of a
+shortcode are in every file, so a shortcode cannot tell the browser which one to fetch.
 
 ```html
-<span class="bones-emoji" role="img" aria-label="Heart">&#xE010;</span>
+<link rel="stylesheet" href="dist/bones-regions.css">
+
+<span class="bones-regions" role="img" aria-label="Femur">&#xE00B;</span>
+<span class="bones-regions-line" role="img" aria-label="Femur">&#xE00B;</span>
 ```
 
-Do not put a bare PUA character in accessible prose. A screen reader cannot
-infer that `U+E010` means “heart”; the semantic source or an explicit
-`aria-label` is required. See [accessibility.md](accessibility.md). ♿
+## In a document
 
-## JavaScript metadata
+Install `BONES-Small.ttf` for text sizes, or `BONES.otf` for figures. Choose it for the words and type the shortcode.
+Standard ligatures must be on; some word processors keep them off until you change the advanced font settings. If the
+program does not support ligatures, paste the character from the catalog. The color font needs a program that draws
+color fonts.
+
+## In an application
+
+An application can keep the ID, such as `anatomy:femur`, and ask the registry for the label, character or SVG when it
+draws. This suits health records and teaching pages: a body map can mark `anatomy:left_radius`, show the small glyph in
+a list, and use the SVG in a figure, all from one name. Copy the files into the application instead of linking to the
+demo site, so that the page makes no outside request. The set is human anatomy, so a veterinary atlas should use it only
+for a structure that has the same name, and say so. BONES knows nothing about a person: which bone is marked, and why,
+stays in the application.
 
 ```js
-import { get, resolveShortcode, unicodeFor } from "bones-otf";
+import { get, resolveShortcode, toHTML } from "bones-otf";
 
-const femur = get("anatomy:femur");
-resolveShortcode(":heart:");
-unicodeFor("anatomy:left_kidney");
+get("anatomy:femur");                 // the whole record
+resolveShortcode(":heart:").label;    // "Heart"
+toHTML("Fracture of the :femur:.");   // labelled spans, everything else escaped
 ```
 
-Each record includes the stable ID, label, category, shortcode, PUA codepoint,
-SVG locations, provenance, and accessible label. The object ID is canonical;
-the glyph, filename, and codepoint are renderers or registry assignments. 🔖
+The same records are in `registry/bones.json` for any other language.
 
-## Source artwork
+## SVG files
 
-The representative vector masters are deterministic traces of public-domain
-1918 Gray's Anatomy plates hosted by Wikimedia Commons. They are simplified for
-font use, not clinical diagnostic illustrations. Read
-[artwork-sources.md](artwork-sources.md) before redistributing derivatives. 🫁
-
-## Build locally
-
-```sh
-make install   # once
-make test      # build everything and run validation
-make site      # write the deployable Pages artifact to _site/
-```
-
-The generated artifact contains the live demo at `index.html` and the searchable
-registry at `docs/index.html`. 🚀
+`glyphs/mono` is ink only, `glyphs/color` has the bone tint, `glyphs/small` is the bold drawing. The masters keep every
+line of the engraving and can reach several hundred kilobytes. The site and its "Copy SVG" button use simplified copies.

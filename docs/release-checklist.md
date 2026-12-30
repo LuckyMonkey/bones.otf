@@ -8,7 +8,7 @@ release gates, not hidden dependencies.
 
 - [ ] Review every `review_required: true` object with an anatomy-aware reviewer.
 - [ ] Run `make test` from a clean checkout and keep the generated-file diff empty.
-- [ ] Open the Pages demo in Chromium, Firefox, and a mobile viewport.
+- [ ] Open the Pages demo in at least two browser engines and at phone width.
 - [ ] Test `:femur:`, `:heart:`, and `:left_kidney:` with surrounding prose.
 - [ ] Test missing-font fallback, screen-reader labels, copy shortcode, and copy PUA.
 - [ ] Verify the Gray's Anatomy provenance and license notices for redistributed assets.

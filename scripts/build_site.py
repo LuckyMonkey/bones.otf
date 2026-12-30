@@ -20,19 +20,22 @@ def main() -> int:
 
     # The root of Pages is the visual demo; the searchable specimen remains at /docs/.
     shutil.copy2(ROOT / "demo.html", SITE / "index.html")
+    shutil.copy2(ROOT / "demo.html", SITE / "demo.html")      # its name in a checkout; the catalog used to link here and found nothing
     for filename in ("README.md", "CHANGELOG.md", "LICENSE"):
         shutil.copy2(ROOT / filename, SITE / filename)
 
     copy_tree(ROOT / "docs", SITE / "docs")
-    copy_tree(ROOT / "glyphs/color", SITE / "glyphs/color")
-    copy_tree(ROOT / "glyphs/mono", SITE / "glyphs/mono")   # the x-ray skeleton glows Gray's ink, not the color layer's paper
-    copy_tree(ROOT / "glyphs/assembly", SITE / "glyphs/assembly")   # whole Gray plates for the demo skeleton
-    copy_tree(ROOT / "sources", SITE / "sources")
+    # The same paths as in the repository, but the simplified drawings the web fonts are made from.
+    for kind in ("color", "mono", "assembly"):
+        copy_tree(ROOT / "build/web" / kind, SITE / "glyphs" / kind)
+    copy_tree(ROOT / "glyphs/small", SITE / "glyphs/small")
+    copy_tree(ROOT / "registry", SITE / "registry")
 
     dist = SITE / "dist"
     dist.mkdir()
-    for filename in ("BONES.woff2", "BONES-Color.woff2", "bones.css"):
-        shutil.copy2(ROOT / "dist" / filename, dist / filename)
+    for path in [*(ROOT / "dist").glob("*.woff2"), *(ROOT / "dist").glob("*.css")]:
+        shutil.copy2(path, dist / path.name)
+    copy_tree(ROOT / "dist/regions", dist / "regions")
 
     print(f"wrote {SITE.relative_to(ROOT)}")
     return 0

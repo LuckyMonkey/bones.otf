@@ -1,21 +1,32 @@
-# Anatomical review checklist
+# Anatomical review
 
-Every entry must answer:
+No anatomist has reviewed BONES. Every object carries `review_required: true` until one does. For each object ask:
 
-- Is the structure real and named correctly?
-- Is its category and system assignment defensible?
-- Is laterality modeled without confusing a shared outline for a shared object?
-- Does the hierarchy make sense for the human display scope?
-- Does the simplified outline preserve recognizable morphology at 16–64 px?
-- Is provenance recorded in `ontology/sources.yaml` and the anatomy entry?
+- Is the structure real, and named correctly?
+- Are its category, system, parent and side right?
+- Does the drawing show that structure and nothing else, and the correct side?
+- Can it still be recognised at 24 px?
+- Is the source recorded?
 
-Every current vertical-slice entry has `review_required: true`. That is an
-explicit QA flag for the simplified artwork and classification; it is not a
-claim that the object is fictional or unusable.
+## Open questions
 
-The representative bone and organ outlines use cleaned Gray's Anatomy plate
-linework as a stronger stylistic and anatomical reference, but remain font-sized
-derivatives rather than diagnostic illustrations. The registry is intentionally
-narrow and leaves individual carpals, metacarpals, tarsals, phalanges, ribs,
-vertebral levels, and many additional organs/body regions for expert review
-rather than inventing identities.
+These were found by looking at the drawings. They have not been guessed at or corrected.
+
+| Object | Question |
+| --- | --- |
+| Left and right kidney | Both are the identical drawing, not mirrored. Which side does the plate show? |
+| Brain | Shows one hemisphere, with label marks still in it. |
+| Lungs | Include part of the chest wall and captions. |
+| Large intestine | Appears to show a pelvic view, not the colon. |
+| Pancreas | A rectangular crop with neighbouring organs. |
+| Thyroid | Mostly the vessels and muscles of the neck. |
+| Trachea | Includes the larynx. |
+| Skin | The section cannot be recognised. |
+| Small intestine, esophagus, bladder | Rough first traces. |
+| Frontal, parietal, temporal, sphenoid, palatine, maxilla | Hard to recognise in the view that was traced. The edges need checking. |
+| C3, ethmoid, lacrimal, patella, zygomatic, vomer, palatine, maxilla, temporal, frontal | Stray letters from the plate remain. |
+
+## One drawing for several objects
+
+Gray drew one typical bone for some series, and these objects share it: C3 to C6, T2 to T8, L1 to L4, ribs 2 to 9.
+Many right and left bones are mirror images of one figure. A reviewer should say where either is misleading.

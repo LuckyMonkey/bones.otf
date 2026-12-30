@@ -6,6 +6,7 @@
   <meta name="description" content="BONES.OTF interactive anatomical symbol demo">
   <title>BONES.OTF — live font demo</title>
   <link rel="stylesheet" href="dist/bones.css">
+  <link rel="stylesheet" href="dist/bones-regions.css">
   <link rel="stylesheet" href="docs/styles.css">
   <style>
     .demo-nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 54px; font: 700 13px/1 ui-monospace, monospace; }
@@ -13,19 +14,22 @@
     .demo-nav a:last-child { color: var(--red); }
     .demo-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: end; gap: 34px; }
     .demo-intro .lede { margin-bottom: 0; }
+    .demo-intro { margin-bottom: 20px; }
     .glyph-cloud { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 11px; color: var(--ink); font-size: clamp(38px, 6vw, 72px); line-height: .8; }
     .glyph-cloud span:nth-child(3n) { color: var(--red); }
     .glyph-cloud span:nth-child(4n) { color: var(--gold); }
     .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .mode-card { min-height: 220px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .mode-card { min-height: 220px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
     .mode-card h3 { margin: 0 0 7px; font-size: 16px; }
     .mode-card p { color: var(--muted); font-size: 13px; }
-    .mode-card .sample { display: grid; place-items: center; min-height: 106px; margin: 15px 0; border-radius: 12px; background: #f1ece3; }
+    .mode-card .sample { display: grid; place-items: center; min-height: 106px; margin: 15px 0; border-radius: 12px; background: var(--code); }
     .mode-card .sample.text { font: 700 20px/1.2 ui-monospace, monospace; }
     .mode-card .sample.glyph { font-size: 86px; line-height: 1; }
+    .mode-card .sample.text.bones-small { font: 86px/1 "BONES Small", sans-serif; }
     .mode-card img { width: 94px; height: 94px; }
     .mono-sample { color: var(--ink); }
     .color-sample { background: #17232b !important; }
+    .sample.paper { background: #f1ece3; }
     .data-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .data-strip code { font-size: 12px; }
     .demo-callout { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
@@ -60,25 +64,11 @@
     .part-sacrum { top: 57%; left: 41%; width: 18%; height: 10%; opacity: .82; }
     .part-coccyx { top: 63%; left: 46%; width: 8%; height: 7%; opacity: .78; }
     /* whole Gray plates (Fig. 220 hand, Fig. 268 foot), traced into glyphs/assembly/ */
-    .part-hand { z-index: 2; top: 60%; width: 22%; height: 24%; opacity: .82; }
+    .part-hand { z-index: 2; top: 59.5%; width: 22%; height: 17%; opacity: .82; }
     .part-hand-left { left: 0; transform: rotate(10deg); } .part-hand-right { left: 78%; transform: rotate(-10deg); }
-    .part-foot { z-index: 2; top: 86%; width: 15%; height: 15%; opacity: .82; }
+    .part-foot { z-index: 2; top: 90.8%; width: 12%; height: 7.6%; opacity: .82; }
     .part-foot-left { left: 22%; } .part-foot-right { left: 63%; }
     .part-foot img { transform: rotate(180deg); } .part-foot.mirror img { transform: rotate(180deg) scaleX(-1); }
-    .hand-part { z-index: 2; opacity: .8; }
-    .hand-carpus-left { top: 61%; left: 11%; width: 15%; height: 11%; transform: rotate(-20deg); }
-    .hand-carpus-right { top: 61%; left: 74%; width: 15%; height: 11%; transform: rotate(20deg); }
-    .hand-metacarpus-left { top: 64%; left: 1%; width: 24%; height: 13%; transform: rotate(-18deg); }
-    .hand-metacarpus-right { top: 64%; left: 75%; width: 24%; height: 13%; transform: rotate(18deg); }
-    .hand-phalanges-left { top: 68%; left: 0; width: 19%; height: 14%; transform: rotate(-17deg); }
-    .hand-phalanges-right { top: 68%; left: 81%; width: 19%; height: 14%; transform: rotate(17deg); }
-    .foot-part { z-index: 2; opacity: .82; }
-    .foot-tarsus-left { top: 91%; left: 16%; width: 20%; height: 9%; transform: rotate(-10deg); }
-    .foot-tarsus-right { top: 91%; left: 64%; width: 20%; height: 9%; transform: rotate(10deg); }
-    .foot-metatarsus-left { top: 94%; left: 4%; width: 23%; height: 8%; transform: rotate(-9deg); }
-    .foot-metatarsus-right { top: 94%; left: 73%; width: 23%; height: 8%; transform: rotate(9deg); }
-    .foot-phalanges-left { top: 95%; left: 0; width: 14%; height: 7%; transform: rotate(-8deg); }
-    .foot-phalanges-right { top: 95%; left: 86%; width: 14%; height: 7%; transform: rotate(8deg); }
     .part-mandible { top: 10%; left: 38%; width: 24%; height: 8%; z-index: 3; opacity: .78; }
     .part-skull { top: 2%; left: 34%; width: 32%; height: 14%; }
     .part-clavicle-left { top: 13%; left: 19%; width: 27%; height: 7%; transform: rotate(-5deg); }
@@ -86,68 +76,40 @@
     .part-scapula-left { top: 17%; left: 11%; width: 29%; height: 17%; transform: rotate(-8deg); }
     .part-scapula-right { top: 17%; left: 60%; width: 29%; height: 17%; transform: rotate(8deg); }
     .part-sternum { top: 15%; left: 38%; width: 24%; height: 19%; }
-    .part-vertebra { top: 26%; left: 44%; width: 12%; height: 24%; opacity: .72; }
-    .part-humerus-left { top: 27%; left: 17%; width: 13%; height: 25%; transform: rotate(5deg); }
-    .part-humerus-right { top: 27%; left: 70%; width: 13%; height: 25%; transform: rotate(-5deg); }
-    .part-radius-left { top: 47%; left: 22%; width: 9%; height: 20%; transform: rotate(4deg); }
-    .part-radius-right { top: 47%; left: 69%; width: 9%; height: 20%; transform: rotate(-4deg); }
-    .part-ulna-left { top: 47%; left: 28%; width: 10%; height: 20%; transform: rotate(4deg); }
-    .part-ulna-right { top: 47%; left: 62%; width: 10%; height: 20%; transform: rotate(-4deg); }
-    .part-pelvis { top: 49%; left: 28%; width: 44%; height: 18%; }
-    .part-femur-left { top: 64%; left: 28%; width: 15%; height: 26%; transform: rotate(2deg); }
-    .part-femur-right { top: 64%; left: 57%; width: 15%; height: 26%; transform: rotate(-2deg); }
-    .part-patella-left { top: 80%; left: 35%; width: 9%; height: 8%; }
-    .part-patella-right { top: 80%; left: 56%; width: 9%; height: 8%; }
-    .part-tibia-left { top: 84%; left: 28%; width: 12%; height: 19%; transform: rotate(2deg); }
-    .part-tibia-right { top: 84%; left: 60%; width: 12%; height: 19%; transform: rotate(-2deg); }
-    .part-fibula-left { top: 84%; left: 36%; width: 8%; height: 19%; transform: rotate(2deg); }
-    .part-fibula-right { top: 84%; left: 56%; width: 8%; height: 19%; transform: rotate(-2deg); }
+    .part-humerus-left { top: 24%; left: 17%; width: 13%; height: 22%; transform: rotate(5deg); }
+    .part-humerus-right { top: 24%; left: 70%; width: 13%; height: 22%; transform: rotate(-5deg); }
+    .part-radius-left { top: 44%; left: 22%; width: 9%; height: 18%; transform: rotate(4deg); }
+    .part-radius-right { top: 44%; left: 69%; width: 9%; height: 18%; transform: rotate(-4deg); }
+    .part-ulna-left { top: 43%; left: 28%; width: 10%; height: 19%; transform: rotate(4deg); }
+    .part-ulna-right { top: 43%; left: 62%; width: 10%; height: 19%; transform: rotate(-4deg); }
+    .part-pelvis { top: 50%; left: 28%; width: 44%; height: 15.5%; }
+    .part-femur-left { top: 61%; left: 28%; width: 15%; height: 19%; transform: rotate(2deg); }
+    .part-femur-right { top: 61%; left: 57%; width: 15%; height: 19%; transform: rotate(-2deg); }
+    .part-patella-left { top: 77.5%; left: 35%; width: 9%; height: 4%; }
+    .part-patella-right { top: 77.5%; left: 56%; width: 9%; height: 4%; }
+    .part-tibia-left { top: 80%; left: 28%; width: 12%; height: 14.5%; transform: rotate(2deg); }
+    .part-tibia-right { top: 80%; left: 60%; width: 12%; height: 14.5%; transform: rotate(-2deg); }
+    .part-fibula-left { top: 80.5%; left: 36%; width: 8%; height: 14%; transform: rotate(2deg); }
+    .part-fibula-right { top: 80.5%; left: 56%; width: 8%; height: 14%; transform: rotate(-2deg); }
+    /* A long bone fills the height of its square drawing, so the drawing must be as wide as it is high. */
+    :is(.part-humerus-left, .part-humerus-right, .part-radius-left, .part-radius-right, .part-ulna-left, .part-ulna-right, .part-femur-left, .part-femur-right, .part-tibia-left, .part-tibia-right, .part-fibula-left, .part-fibula-right) img { position: absolute; left: 50%; width: auto; max-width: none; aspect-ratio: 1; translate: -50% 0; }
     .skeleton-index { padding: 6px 0 28px; }
     .skeleton-index-head { display: flex; justify-content: space-between; margin-bottom: 18px; color: var(--muted); font: 700 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
     .anatomy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .anatomy-chip { display: flex; min-height: 57px; flex-direction: column; justify-content: center; padding: 9px 11px; border: 1px solid #d8cbb9; border-radius: 9px; color: var(--ink); background: #fffdf8a8; text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
-    .anatomy-chip:hover { border-color: var(--red); background: #fff; transform: translateY(-2px); }
+    .anatomy-chip { display: flex; min-height: 57px; flex-direction: column; justify-content: center; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--card); text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .anatomy-chip:hover { border-color: var(--red); background: var(--card); transform: translateY(-2px); }
     .anatomy-chip strong { font: 700 12px/1.2 Georgia, serif; }
     .anatomy-chip code { align-self: start; margin-top: 5px; padding: 0; color: var(--muted); background: transparent; font-size: 10px; }
-    .skeleton-caption { margin: 0; padding: 13px 17px; border-top: 1px solid #d8cbb9; color: var(--muted); font-size: 12px; }
-    .atlas-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-    .atlas-heading p:last-child { max-width: 430px; margin-bottom: 0; text-align: right; }
-    .organ-atlas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-    .atlas-card { position: relative; display: flex; min-height: 202px; flex-direction: column; padding: 11px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #f1ece3; }
-    .atlas-card::before { position: absolute; top: 10px; right: 10px; color: var(--red); content: "ORG"; font: 700 9px/1 ui-monospace, monospace; letter-spacing: .12em; }
-    .atlas-card figure { display: grid; min-height: 142px; place-items: center; margin: 0 0 8px; border-radius: 9px; background: #fffdf8; }
-    .atlas-card img { width: 100%; height: 140px; object-fit: contain; mix-blend-mode: multiply; }
-    .atlas-card h3 { margin: 0; font: 700 15px/1.1 Georgia, serif; }
-    .atlas-card code { margin-top: 4px; padding: 0; color: var(--muted); background: transparent; font-size: 10px; }
-    .atlas-foot { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
-    .page-watermark { position: fixed; z-index: 0; top: -5vh; left: 50%; width: min(1120px, 108vw); height: 112vh; margin: 0; opacity: .14; pointer-events: none; transform: translateX(-50%) scale(1.08); filter: brightness(0) saturate(100%) invert(32%) sepia(22%) saturate(2385%) hue-rotate(316deg) brightness(91%) contrast(87%); }
-    .page-watermark img { position: absolute; display: block; object-fit: contain; mix-blend-mode: multiply; }
-    .page-watermark .wm-skull { top: 0; left: 41%; width: 18%; height: 13%; }
-    .page-watermark .wm-spine { top: 11%; left: 45%; width: 10%; height: 39%; }
-    .page-watermark .wm-pelvis { top: 45%; left: 31%; width: 38%; height: 16%; }
-    .page-watermark .wm-femur-left { top: 58%; left: 30%; width: 17%; height: 29%; transform: rotate(2deg); }
-    .page-watermark .wm-femur-right { top: 58%; left: 53%; width: 17%; height: 29%; transform: scaleX(-1) rotate(2deg); }
-    .page-watermark .wm-tibia-left { top: 82%; left: 32%; width: 14%; height: 18%; }
-    .page-watermark .wm-tibia-right { top: 82%; left: 54%; width: 14%; height: 18%; transform: scaleX(-1); }
-    @media (max-width: 900px) { .organ-atlas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .skeleton-caption { margin: 0; padding: 13px 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     @media (max-width: 760px) { .demo-intro, .demo-callout, .skeleton-layout { grid-template-columns: 1fr; } .glyph-cloud { justify-content: flex-start; } .demo-grid { grid-template-columns: 1fr; } .skeleton-stage { width: min(100%, 470px); } .skeleton-intro, .atlas-heading { align-items: start; flex-direction: column; } .plate-mark, .atlas-heading p:last-child { text-align: left; } .organ-atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 430px) { .skeleton-layout { display: block; } .skeleton-stage { width: 100%; } .skeleton-index { padding-top: 24px; } .anatomy-list { gap: 6px; } .anatomy-chip { min-height: 52px; padding: 8px; } }
   </style>
 </head>
 <body>
-  <figure class="page-watermark" aria-hidden="true">
-    <img class="wm-skull" src="glyphs/color/skull.svg" alt="">
-    <img class="wm-spine" src="glyphs/color/vertebra.svg" alt="">
-    <img class="wm-pelvis" src="glyphs/color/pelvis.svg" alt="">
-    <img class="wm-femur-left" src="glyphs/color/femur.svg" alt="">
-    <img class="wm-femur-right" src="glyphs/color/femur.svg" alt="">
-    <img class="wm-tibia-left" src="glyphs/color/tibia.svg" alt="">
-    <img class="wm-tibia-right" src="glyphs/color/tibia.svg" alt="">
-  </figure>
-  <header class="hero">
+  <header class="hero" id="top">
     <nav class="demo-nav" aria-label="Demo navigation">
-      <a href="demo.html">BONES.OTF</a>
-      <a href="docs/index.html">Open full specimen →</a>
+      <a href="#top">BONES.OTF</a>
+      <a href="docs/index.html">Catalog: search and copy →</a>
     </nav>
     <div class="demo-intro">
       <div>
@@ -155,14 +117,14 @@
         <h1>A femur is an object that happens to have a glyph.</h1>
         <p class="lede">BONES.OTF gives anatomy stable identities, semantic text aliases, PUA characters, vector masters, and emoji-like rendering.</p>
       </div>
-      <div class="glyph-cloud bones-emoji" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="glyph-cloud bones-small" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <p class="note">This is not Wingdings. Ordinary letters stay ordinary. Try <code>:femur:</code> below; without BONES installed, the source text is still readable.</p>
-    <div class="data-strip"><code>204 objects</code><code>U+E000–U+E0CB</code><code>COLRv1</code><code>OpenType liga</code><code>Gray plate traces</code><a href="docs/artwork-sources.md"><code>artwork provenance →</code></a></div>
+    <div class="data-strip"><code>204 objects</code><code>U+E000–U+E0CB</code><code>color font</code><code>OpenType liga</code><code>Gray plate traces</code><a href="https://github.com/LuckyMonkey/bones.otf/blob/main/docs/artwork-sources.md"><code>artwork provenance →</code></a></div>
   </header>
 
   <main>
-    <section class="skeleton-panel panel" aria-labelledby="skeleton-title">
+    <section class="skeleton-panel panel paper" aria-labelledby="skeleton-title">
       <div class="skeleton-intro">
         <div><p class="eyebrow">PLATE 01 / REPRESENTATIVE ASSEMBLY</p><h2 id="skeleton-title">A skeleton, assembled from objects.</h2></div>
         <div class="plate-mark">186 semantic bone objects<br>186 Gray figures</div>
@@ -170,110 +132,104 @@
       <div class="skeleton-layout">
         <div class="skeleton-stage" role="img" aria-label="Representative human skeleton assembly made from BONES Gray's Anatomy bone glyphs">
           <span class="stage-label axial">AXIAL</span><span class="stage-label appendicular">APPENDICULAR</span>
-          <figure class="skeleton-part part-skull"><img src="glyphs/mono/skull.svg" alt=""></figure>
-          <figure class="skeleton-part part-mandible"><img src="glyphs/mono/mandible.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-1"><img src="glyphs/mono/right_rib_1.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-1"><img src="glyphs/mono/left_rib_1.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-2"><img src="glyphs/mono/right_rib_2.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-2"><img src="glyphs/mono/left_rib_2.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-3"><img src="glyphs/mono/right_rib_3.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-3"><img src="glyphs/mono/left_rib_3.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-4"><img src="glyphs/mono/right_rib_4.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-4"><img src="glyphs/mono/left_rib_4.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-5"><img src="glyphs/mono/right_rib_5.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-5"><img src="glyphs/mono/left_rib_5.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-6"><img src="glyphs/mono/right_rib_6.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-6"><img src="glyphs/mono/left_rib_6.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-7"><img src="glyphs/mono/right_rib_7.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-7"><img src="glyphs/mono/left_rib_7.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-8"><img src="glyphs/mono/right_rib_8.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-8"><img src="glyphs/mono/left_rib_8.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-9"><img src="glyphs/mono/right_rib_9.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-9"><img src="glyphs/mono/left_rib_9.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-10"><img src="glyphs/mono/right_rib_10.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-10"><img src="glyphs/mono/left_rib_10.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-11"><img src="glyphs/mono/right_rib_11.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-11"><img src="glyphs/mono/left_rib_11.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-left rib-12"><img src="glyphs/mono/right_rib_12.svg" alt=""></figure>
-          <figure class="skeleton-part part-rib rib-right rib-12"><img src="glyphs/mono/left_rib_12.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c1"><img src="glyphs/mono/c1_atlas.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c2"><img src="glyphs/mono/c2_axis.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c3"><img src="glyphs/mono/c3.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c4"><img src="glyphs/mono/c4.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c5"><img src="glyphs/mono/c5.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c6"><img src="glyphs/mono/c6.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-c7"><img src="glyphs/mono/c7.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t1"><img src="glyphs/mono/t1.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t2"><img src="glyphs/mono/t2.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t3"><img src="glyphs/mono/t3.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t4"><img src="glyphs/mono/t4.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t5"><img src="glyphs/mono/t5.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t6"><img src="glyphs/mono/t6.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t7"><img src="glyphs/mono/t7.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t8"><img src="glyphs/mono/t8.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t9"><img src="glyphs/mono/t9.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t10"><img src="glyphs/mono/t10.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t11"><img src="glyphs/mono/t11.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-t12"><img src="glyphs/mono/t12.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-l1"><img src="glyphs/mono/l1.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-l2"><img src="glyphs/mono/l2.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-l3"><img src="glyphs/mono/l3.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-l4"><img src="glyphs/mono/l4.svg" alt=""></figure>
-          <figure class="skeleton-part spine-level spine-l5"><img src="glyphs/mono/l5.svg" alt=""></figure>
-          <figure class="skeleton-part part-sacrum"><img src="glyphs/mono/sacrum.svg" alt=""></figure>
-          <figure class="skeleton-part part-coccyx"><img src="glyphs/mono/coccyx.svg" alt=""></figure>
-          <figure class="skeleton-part part-clavicle-left"><img src="glyphs/mono/clavicle.svg" alt=""></figure>
-          <figure class="skeleton-part part-clavicle-right mirror"><img src="glyphs/mono/clavicle.svg" alt=""></figure>
-          <figure class="skeleton-part part-scapula-left"><img src="glyphs/mono/scapula.svg" alt=""></figure>
-          <figure class="skeleton-part part-scapula-right mirror"><img src="glyphs/mono/scapula.svg" alt=""></figure>
-          <figure class="skeleton-part part-sternum"><img src="glyphs/mono/sternum.svg" alt=""></figure>
-          <figure class="skeleton-part part-humerus-left"><img src="glyphs/mono/humerus.svg" alt=""></figure>
-          <figure class="skeleton-part part-humerus-right mirror"><img src="glyphs/mono/humerus.svg" alt=""></figure>
-          <figure class="skeleton-part part-radius-left"><img src="glyphs/mono/radius.svg" alt=""></figure>
-          <figure class="skeleton-part part-radius-right mirror"><img src="glyphs/mono/radius.svg" alt=""></figure>
-          <figure class="skeleton-part part-ulna-left"><img src="glyphs/mono/ulna.svg" alt=""></figure>
-          <figure class="skeleton-part part-ulna-right mirror"><img src="glyphs/mono/ulna.svg" alt=""></figure>
-          <figure class="skeleton-part part-pelvis"><img src="glyphs/mono/pelvis.svg" alt=""></figure>
-          <figure class="skeleton-part part-femur-left"><img src="glyphs/mono/femur.svg" alt=""></figure>
-          <figure class="skeleton-part part-femur-right mirror"><img src="glyphs/mono/femur.svg" alt=""></figure>
-          <figure class="skeleton-part part-patella-left"><img src="glyphs/mono/patella.svg" alt=""></figure>
-          <figure class="skeleton-part part-patella-right"><img src="glyphs/mono/patella.svg" alt=""></figure>
-          <figure class="skeleton-part part-tibia-left"><img src="glyphs/mono/tibia.svg" alt=""></figure>
-          <figure class="skeleton-part part-tibia-right mirror"><img src="glyphs/mono/tibia.svg" alt=""></figure>
-          <figure class="skeleton-part part-fibula-left"><img src="glyphs/mono/fibula.svg" alt=""></figure>
-          <figure class="skeleton-part part-fibula-right mirror"><img src="glyphs/mono/fibula.svg" alt=""></figure>
-          <figure class="skeleton-part part-hand part-hand-left"><img src="glyphs/assembly/hand.svg" alt=""></figure>
-          <figure class="skeleton-part part-hand part-hand-right mirror"><img src="glyphs/assembly/hand.svg" alt=""></figure>
-          <figure class="skeleton-part part-foot part-foot-left"><img src="glyphs/assembly/foot.svg" alt=""></figure>
-          <figure class="skeleton-part part-foot part-foot-right mirror"><img src="glyphs/assembly/foot.svg" alt=""></figure>
+          <figure class="skeleton-part part-skull"><img src="glyphs/mono/skull.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-mandible"><img src="glyphs/mono/mandible.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-1"><img src="glyphs/mono/right_rib_1.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-1"><img src="glyphs/mono/left_rib_1.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-2"><img src="glyphs/mono/right_rib_2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-2"><img src="glyphs/mono/left_rib_2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-3"><img src="glyphs/mono/right_rib_3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-3"><img src="glyphs/mono/left_rib_3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-4"><img src="glyphs/mono/right_rib_4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-4"><img src="glyphs/mono/left_rib_4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-5"><img src="glyphs/mono/right_rib_5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-5"><img src="glyphs/mono/left_rib_5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-6"><img src="glyphs/mono/right_rib_6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-6"><img src="glyphs/mono/left_rib_6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-7"><img src="glyphs/mono/right_rib_7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-7"><img src="glyphs/mono/left_rib_7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-8"><img src="glyphs/mono/right_rib_8.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-8"><img src="glyphs/mono/left_rib_8.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-9"><img src="glyphs/mono/right_rib_9.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-9"><img src="glyphs/mono/left_rib_9.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-10"><img src="glyphs/mono/right_rib_10.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-10"><img src="glyphs/mono/left_rib_10.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-11"><img src="glyphs/mono/right_rib_11.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-11"><img src="glyphs/mono/left_rib_11.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-left rib-12"><img src="glyphs/mono/right_rib_12.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-rib rib-right rib-12"><img src="glyphs/mono/left_rib_12.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c1"><img src="glyphs/mono/c1_atlas.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c2"><img src="glyphs/mono/c2_axis.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c3"><img src="glyphs/mono/c3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c4"><img src="glyphs/mono/c4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c5"><img src="glyphs/mono/c5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c6"><img src="glyphs/mono/c6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-c7"><img src="glyphs/mono/c7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t1"><img src="glyphs/mono/t1.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t2"><img src="glyphs/mono/t2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t3"><img src="glyphs/mono/t3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t4"><img src="glyphs/mono/t4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t5"><img src="glyphs/mono/t5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t6"><img src="glyphs/mono/t6.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t7"><img src="glyphs/mono/t7.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t8"><img src="glyphs/mono/t8.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t9"><img src="glyphs/mono/t9.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t10"><img src="glyphs/mono/t10.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t11"><img src="glyphs/mono/t11.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-t12"><img src="glyphs/mono/t12.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-l1"><img src="glyphs/mono/l1.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-l2"><img src="glyphs/mono/l2.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-l3"><img src="glyphs/mono/l3.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-l4"><img src="glyphs/mono/l4.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part spine-level spine-l5"><img src="glyphs/mono/l5.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-sacrum"><img src="glyphs/mono/sacrum.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-coccyx"><img src="glyphs/mono/coccyx.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-clavicle-left"><img src="glyphs/mono/clavicle.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-clavicle-right mirror"><img src="glyphs/mono/clavicle.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-scapula-left"><img src="glyphs/mono/scapula.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-scapula-right mirror"><img src="glyphs/mono/scapula.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-sternum"><img src="glyphs/mono/sternum.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-humerus-left"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-humerus-right mirror"><img src="glyphs/mono/humerus.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-radius-left"><img src="glyphs/mono/radius.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-radius-right mirror"><img src="glyphs/mono/radius.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-ulna-left"><img src="glyphs/mono/ulna.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-ulna-right mirror"><img src="glyphs/mono/ulna.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-pelvis"><img src="glyphs/mono/pelvis.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-femur-left"><img src="glyphs/mono/femur.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-femur-right mirror"><img src="glyphs/mono/femur.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-patella-left"><img src="glyphs/mono/patella.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-patella-right"><img src="glyphs/mono/patella.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-tibia-left"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-tibia-right mirror"><img src="glyphs/mono/tibia.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-fibula-left"><img src="glyphs/mono/fibula.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-fibula-right mirror"><img src="glyphs/mono/fibula.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-hand part-hand-left"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-hand part-hand-right mirror"><img src="glyphs/assembly/hand.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-foot part-foot-left"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
+          <figure class="skeleton-part part-foot part-foot-right mirror"><img src="glyphs/assembly/foot.svg" alt="" loading="lazy"></figure>
         </div>
         <aside class="skeleton-index" aria-label="Objects used in the assembly">
           <div class="skeleton-index-head"><span>Object index</span><span>Gray / SVG</span></div>
           <div class="anatomy-list">
-            <a class="anatomy-chip" href="#registry-title"><strong>Skull</strong><code>anatomy:skull</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Clavicle ×2</strong><code>anatomy:clavicle</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Scapula ×2</strong><code>anatomy:scapula</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Sternum</strong><code>anatomy:sternum</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Spine · C1–L5</strong><code>:c1_atlas: … :l5:</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Humerus ×2</strong><code>anatomy:humerus</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Radius + ulna</strong><code>anatomy:radius · :ulna:</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Pelvis</strong><code>anatomy:pelvis</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Femur ×2</strong><code>anatomy:left_femur</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Patella ×2</strong><code>anatomy:patella</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Tibia + fibula</strong><code>anatomy:tibia · :fibula:</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Rib cage ×24</strong><code>:left_rib_1: … :right_rib_12:</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Hands · carpals</strong><code>:left_scaphoid: + phalanges</code></a>
-            <a class="anatomy-chip" href="#registry-title"><strong>Feet · tarsals</strong><code>:left_talus: + toe phalanges</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Skull</strong><code>anatomy:skull</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Clavicle ×2</strong><code>anatomy:clavicle</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Scapula ×2</strong><code>anatomy:scapula</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Sternum</strong><code>anatomy:sternum</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Spine · C1–L5</strong><code>:c1_atlas: … :l5:</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Humerus ×2</strong><code>anatomy:humerus</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Radius + ulna</strong><code>anatomy:radius · :ulna:</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Pelvis</strong><code>anatomy:pelvis</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Femur ×2</strong><code>anatomy:left_femur</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Patella ×2</strong><code>anatomy:patella</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Tibia + fibula</strong><code>anatomy:tibia · :fibula:</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Rib cage ×24</strong><code>:left_rib_1: … :right_rib_12:</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Hands · carpals</strong><code>:left_scaphoid: + phalanges</code></a>
+            <a class="anatomy-chip" href="docs/index.html"><strong>Feet · tarsals</strong><code>:left_talus: + toe phalanges</code></a>
           </div>
         </aside>
       </div>
       <p class="skeleton-caption">A visual assembly, not a new canonical object: the rib cage, vertebral levels, sacrum, hands, and feet now sit on their anatomical anchors while every part remains independently addressable in the registry.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="organs-title">
-      <div class="atlas-heading"><div><p class="eyebrow">PLATE 02 / VISCERAL SET</p><h2 id="organs-title">The organs are illustrations too.</h2></div><p class="note">Every tile below is a real source-derived SVG master, not a placeholder icon. The registry still owns the identity.</p></div>
-      <div id="organ-atlas" class="organ-atlas" aria-live="polite"></div>
-      <p class="atlas-foot">Color is a restrained rendering layer; switch to the monochrome font when color must not carry meaning.</p>
     </section>
 
     <section class="panel" aria-labelledby="rendering-title">
@@ -281,11 +237,11 @@
       <h2 id="rendering-title">The femur, six ways.</h2>
       <div class="demo-grid">
         <article class="mode-card"><h3>Semantic source</h3><div class="sample text">:femur:</div><p>Meaningful fallback text. This is what an author writes.</p></article>
-        <article class="mode-card"><h3>Ligature shaping</h3><div class="sample text bones">:femur:</div><p>The font's <code>liga</code> feature turns the token into one glyph.</p></article>
-        <article class="mode-card"><h3>Direct PUA</h3><div class="sample glyph bones-emoji" role="img" aria-label="Femur">&#xE00B;</div><p>Stable project character: <code>U+E00B</code>. Always pair with a label.</p></article>
-        <article class="mode-card"><h3>Monochrome font</h3><div class="sample glyph mono-sample bones" role="img" aria-label="Femur">&#xE00B;</div><p>Scalable outline rendering for text and UI.</p></article>
-        <article class="mode-card"><h3>Color font</h3><div class="sample glyph color-sample bones-emoji" role="img" aria-label="Femur">&#xE00B;</div><p>COLRv1 palette layers add restrained anatomical color.</p></article>
-        <article class="mode-card"><h3>Independent SVG</h3><div class="sample"><img src="glyphs/mono/femur.svg" alt="Femur SVG glyph"></div><p>The font is optional; the vector master remains portable.</p></article>
+        <article class="mode-card"><h3>Ligature shaping</h3><div class="sample text bones-small">:femur:</div><p>The font's <code>liga</code> feature turns the token into one glyph.</p></article>
+        <article class="mode-card"><h3>One character</h3><div class="sample glyph bones-small" role="img" aria-label="Femur">&#xE00B;</div><p>Stable project character: <code>U+E00B</code>. Always pair with a label.</p></article>
+        <article class="mode-card"><h3>Monochrome font</h3><div class="sample glyph mono-sample bones-regions-line" role="img" aria-label="Femur">&#xE00B;</div><p>Scalable outline rendering for text and UI.</p></article>
+        <article class="mode-card"><h3>Color font</h3><div class="sample glyph color-sample bones-regions" role="img" aria-label="Femur">&#xE00B;</div><p>Two flat layers: ink over bone.</p></article>
+        <article class="mode-card"><h3>Independent SVG</h3><div class="sample paper"><img src="glyphs/mono/femur.svg" alt="Femur SVG glyph"></div><p>The font is optional; the vector master remains portable.</p></article>
       </div>
     </section>
 
@@ -293,25 +249,19 @@
       <div><p class="eyebrow">SHAPING PLAYGROUND</p><h2 id="playground-title">Type anatomy into a sentence.</h2></div>
       <label for="playground">Semantic input</label>
       <input id="playground" value="Fracture of the :left_femur: near the :patella:." autocomplete="off">
-      <div class="playground-output"><span id="ligature-output" class="bones" aria-label="Shaped semantic text"></span><span id="unicode-output" class="bones-emoji" aria-label="Direct Unicode output"></span></div>
+      <div class="playground-output"><span id="ligature-output" class="bones-small"></span><span id="unicode-output" class="bones-regions"></span></div>
       <p class="hint">Top: original shortcode text shaped by OpenType. Bottom: the helper resolves tokens to direct PUA characters.</p>
     </section>
 
     <section class="demo-callout panel" aria-labelledby="identity-title">
       <div><p class="eyebrow">CANONICAL IDENTITY</p><h2 id="identity-title">The glyph is not the object.</h2><p class="note">Applications can consume <code>anatomy:femur</code>, retrieve its label, shortcode, codepoint, SVG, and accessible name, then choose the renderer that fits.</p></div>
-      <a class="download" href="dist/BONES.woff2" download>Download webfont</a>
+      <a class="download" href="docs/index.html">Open the catalog</a>
     </section>
 
-    <section class="panel" aria-labelledby="registry-title">
-      <div class="section-head"><div><p class="eyebrow">LIVE REGISTRY</p><h2 id="registry-title">Search anatomy</h2></div><div id="counts" class="counts"></div></div>
-      <div class="filters" role="toolbar" aria-label="Filter anatomy"><button class="active" data-filter="all">All</button><button data-filter="bone">Bones</button><button data-filter="organ">Organs</button><button data-filter="tissue">Tissues</button></div>
-      <label class="search-label" for="search">Search by name, ID, shortcode, or UBERON ID</label><input id="search" placeholder="try pancreas or UBERON:0000981">
-      <div id="cards" class="cards"></div>
-    </section>
   </main>
 
-  <footer><span>BONES.OTF — semantic anatomy infrastructure.</span><a href="README.md">Read the README</a></footer>
-  <script src="docs/registry.js"></script>
+  <footer><span>BONES.OTF — semantic anatomy infrastructure.</span><a href="https://github.com/LuckyMonkey/bones.otf#readme">Read the README</a></footer>
+  <script src="docs/catalog.js"></script>
   <script src="docs/app.js"></script>
 </body>
 </html>

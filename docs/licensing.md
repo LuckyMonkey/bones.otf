@@ -12,5 +12,5 @@ BONES.OTF has deliberately separate licensing layers:
 - UBERON identifiers and the OpenStax coverage reference are provenance records, not copied artwork or a wholesale export of either source.
 
 The `.ttf` files are TrueType-outline OpenType fonts. The `.otf` files are CFF
-OpenType fonts. Both carry the same BONES semantic glyph set, but users should
+OpenType fonts. Both carry the same BONES glyphs, but users should
 keep the upstream DejaVu notice when redistributing a complete font artifact.

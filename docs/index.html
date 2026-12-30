@@ -1,40 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BONES.OTF — anatomical symbols</title>
-  <link rel="stylesheet" href="assets/bones.css">
+  <meta name="description" content="BONES.OTF: 204 bones and organs as a font, with stable names, characters and SVG drawings from Gray&#39;s Anatomy.">
+  <title>BONES.OTF — catalog</title>
+  <link rel="preload" href="../dist/BONES-Small.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../dist/bones.css">
+  <link rel="stylesheet" href="../dist/bones-regions.css">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./catalog.css">
 </head>
-<body data-bones-asset-prefix="../">
+<body class="catalog">
   <header class="hero">
-    <p class="eyebrow">BONES.OTF / 0.1.0 🦴</p>
-    <h1>Anatomy, with a glyph. 🧠</h1>
-    <p class="lede">A semantic Unicode-compatible symbol system for bones, organs, and tissues. The object is canonical; the glyph is only one rendering.</p>
-    <p class="note">Not Wingdings. Ordinary letters stay ordinary. Write <code>:femur:</code>; the text remains meaningful without this font.</p>
-    <p class="note">Bone glyphs use cleaned vector traces of public-domain 1918 Gray's Anatomy plates. <a href="../docs/artwork-sources.md">View artwork provenance →</a></p>
-    <p class="note">Try the standard Unicode vocabulary too: 🦴 bone · 🫀 anatomical heart · 🫁 lungs.</p>
-    <a class="download" href="../dist/BONES.woff2" download>Download BONES.woff2</a>
-    <a class="download" href="../demo.html">Open the x-ray demo →</a>
+    <nav aria-label="Site"><a href="../index.html">BONES.OTF</a><a href="https://github.com/LuckyMonkey/bones.otf">Source on GitHub</a></nav>
+    <p class="eyebrow">BONES.OTF / 0.1.0</p>
+    <h1>Every bone, by name.</h1>
+    <p class="lede">186 bones, 17 organs and the skin, drawn from the 1918 edition of Gray's Anatomy. Write <code>:femur:</code> and the font draws it; without the font the word is still there. Choose one to copy it.</p>
   </header>
   <main>
-    <section class="playground panel" aria-labelledby="playground-title">
-      <div><p class="eyebrow">SHAPING PLAYGROUND</p><h2 id="playground-title">Semantic text in, anatomy out.</h2></div>
-      <label for="playground">Type a sentence</label>
-      <input id="playground" value="Fracture of the :left_femur:." autocomplete="off">
-      <div class="playground-output"><span id="ligature-output" class="bones" aria-label="Shaped semantic text"></span><span id="unicode-output" class="bones-emoji" aria-label="Direct Unicode output"></span></div>
-      <p class="hint">The first line asks the font’s <code>liga</code> feature to shape the shortcode. The second line uses the direct PUA character with its label.</p>
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title" class="visually-hidden">Search anatomy</h2>
+      <div class="toolbar">
+        <label for="search">Search by name, region, shortcode or UBERON number</label>
+        <div class="search-row"><input id="search" type="search" placeholder="femur, left hand, UBERON:0000981" autocomplete="off" spellcheck="false"><span id="counts" class="counts" role="status"></span></div>
+        <div id="filters" class="choices" role="group" aria-label="Show"></div>
+      </div>
+      <ul id="grid" class="grid"></ul>
+      <p id="empty" hidden>Nothing matches. Try a shorter word.</p>
+      <noscript><p>The catalog needs JavaScript. The same list is in <a href="../registry/bones.json">bones.json</a>.</p></noscript>
     </section>
-    <section class="panel" aria-labelledby="registry-title">
-      <div class="section-head"><div><p class="eyebrow">SPECIMEN REGISTRY</p><h2 id="registry-title">Search anatomy</h2></div><div id="counts" class="counts"></div></div>
-      <div class="filters" role="toolbar" aria-label="Filter anatomy"><button class="active" data-filter="all">All</button><button data-filter="bone">Bones</button><button data-filter="organ">Organs</button><button data-filter="tissue">Tissues</button></div>
-      <label class="search-label" for="search">Search by name, ID, or shortcode</label><input id="search" placeholder="try pancreas or UBERON:0000981">
-      <div id="cards" class="cards"></div>
+    <section class="playground panel" aria-labelledby="playground-title">
+      <h2 id="playground-title">Try it in a sentence</h2>
+      <label for="playground">Type text with shortcodes</label>
+      <input id="playground" value="Fracture of the :left_femur: near the :patella:." autocomplete="off" spellcheck="false">
+      <div class="playground-output"><span id="ligature-output" class="bones-small"></span><span id="unicode-output" class="bones-regions"></span></div>
+      <p class="hint">Top: the text itself, shaped by BONES Small. Bottom: each shortcode replaced by its character, in the color font.</p>
+    </section>
+    <section class="panel" aria-labelledby="use-title">
+      <h2 id="use-title">Use it</h2>
+      <div class="codes">
+        <div><h3>On a web page</h3><p>Copy <code>dist/</code> next to your page. The small font is 76 KB and holds every object.</p><pre><code>&lt;link rel="stylesheet" href="dist/bones.css"&gt;
+
+&lt;span class="bones-small" role="img"
+      aria-label="Femur"&gt;:femur:&lt;/span&gt;</code></pre></div>
+        <div><h3>Large, by region</h3><p>With characters in place of shortcodes, the browser fetches only the body regions on the page.</p><pre><code>&lt;link rel="stylesheet" href="dist/bones-regions.css"&gt;
+
+&lt;span class="bones-regions" role="img"
+      aria-label="Femur"&gt;&amp;#xE00B;&lt;/span&gt;</code></pre></div>
+        <div><h3>In JavaScript</h3><p>The package is in <code>packages/js</code>. It is not on npm yet.</p><pre><code>import { get, toHTML } from "bones-otf";
+
+get("anatomy:femur").codepoint;   // "U+E00B"
+toHTML("Fracture of the :femur:.");</code></pre></div>
+        <div><h3>In a document</h3><p>Install <code>BONES-Small.ttf</code> for text sizes or <code>BONES.otf</code> for figures, choose it for the words, and type the shortcode. The program must have standard ligatures on.</p><pre><code>Fracture of the :left_femur:.</code></pre></div>
+      </div>
     </section>
   </main>
-  <footer><span>BONES.OTF is open source. PUA codepoints are project assignments, not official Unicode characters.</span><span><a href="../docs/using.md">Using BONES</a> · <a href="https://github.com/LuckyMonkey/bones.otf">GitHub</a> · <a href="../README.md">README</a></span></footer>
-  <script src="./registry.js"></script>
+  <footer><span>The characters are private-use code points of this project, not standard Unicode. Always give them a label.</span><span><a href="https://github.com/LuckyMonkey/bones.otf/blob/main/docs/using.md">Guide</a> · <a href="https://github.com/LuckyMonkey/bones.otf/blob/main/docs/licensing.md">Licences</a> · <a href="../registry/bones.json">Registry (JSON)</a></span></footer>
+  <dialog id="detail" aria-labelledby="detail-title"><form method="dialog"><button>Close</button></form><div id="detail-body"></div></dialog>
+  <p id="copy-status" class="visually-hidden" role="status"></p>
+  <script src="./catalog.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
