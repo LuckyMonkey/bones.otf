@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> int:
     ontology = yaml.safe_load((ROOT / "ontology/anatomy.yaml").read_text())
     expected_pua = len(ontology["objects"])
-    for filename in ("BONES.ttf", "BONES.otf", "BONES-Color.ttf", "BONES-Color.otf", "BONES.woff2", "BONES-Color.woff2"):
+    for filename in ("BONES.ttf", "BONES.otf", "BONES-Color.ttf", "BONES-Color.otf", "BONES.woff2", "BONES-Color.woff2", "BONES-Small.ttf", "BONES-Small.woff2"):
         font = TTFont(str(ROOT / "dist" / filename), checkChecksums=2)
         cmap = font.getBestCmap()
         pua = [codepoint for codepoint in cmap if 0xE000 <= codepoint <= 0xF8FF]

@@ -4,5 +4,6 @@ __pycache__/
 .pytest_cache/
 dist/png/
 _site/
+build/
 font/sources/*.fea
 font/sources/*.json
